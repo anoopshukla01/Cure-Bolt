@@ -287,6 +287,45 @@ form input,form select,form textarea{width:100%;min-height:52px;padding:11px 14p
   <button id="fabb" aria-label="Contact CureBolt" aria-expanded="false" aria-controls="fabp"><svg class="c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 10.500h.01M12 10.500h.01M16 10.500h.01"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 
 <style>
+/* ---- phones and tablets ---- */
+.reach dd a{display:inline-flex;align-items:center;min-height:44px}.reach dd{margin-bottom:12px}
+@media(pointer:coarse){.qty button{width:44px}.nav a,.cols a:not(.logo),.cols button{min-height:46px}}
+/* large tablets on their side: keep the words clear of the picture */
+@media(min-width:701px) and (max-width:1180px){.hero h1,.hero .lead{max-width:40vw}.hero .acts{max-width:46vw}}
+/* tablets */
+@media(min-width:641px) and (max-width:940px){
+.cols{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}
+.eds{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ed:nth-child(1) svg.sc{height:150px}.ed:nth-child(2) svg.sc{height:195px}.ed:nth-child(3) svg.sc{height:240px}.ed>div{padding:20px 18px 22px}.ed h3{font-size:28px}.ed p{font-size:16px;line-height:1.45;min-height:7.300em}
+}
+@media(min-width:701px) and (max-width:1000px){
+.stage{min-height:min(calc(100vh - 206px),590px)}.hero h1{font-size:clamp(40px,5.900vw,56px)}.capw{width:55vw;margin-top:-23.500vw;right:-14px}
+.abt h1,.abt h1+.lead{max-width:44vw}.abt h1{font-size:clamp(40px,5.900vw,56px)}.abt img{width:52vw;right:-14px}
+.site .g{padding-right:180px}.show .phone{width:170px}
+.path{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 0}.path li{padding:0 18px 0 0}.path li::before{position:static}.path li::after{left:17px;right:0;top:8px;bottom:auto;border-left:0;border-top:1px solid var(--link)}
+}
+/* phones: the picture takes less of a short screen, buttons are full width */
+@media(max-width:700px){
+.hero{--m:min(100vw,48vh)}.capw{width:var(--m);right:calc(50% - var(--m)/2);top:0}.hero h1{padding-top:calc(var(--m)*.82)}
+.band{padding-block:60px}.ph{padding-block:44px 60px}
+.hero .lead{margin-top:16px}.hero .acts{margin-top:24px}
+.fab{right:16px;bottom:16px}.fab>button{width:56px;height:56px}.fab>div{bottom:68px}
+}
+@media(max-width:640px){.ed:nth-child(n) svg.sc{height:auto;aspect-ratio:400/235}}
+@media(max-width:480px){.acts>.btn{width:100%}.next .acts,.end .acts{width:100%}.card .btn{width:100%}.price{text-align:center}
+.demo>.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.demo>.seg button{padding:6px 4px;font-size:15px;line-height:1.2}}
+@container(max-width:340px){.bill li{grid-template-columns:minmax(0,1fr) auto;gap:0 8px}.bill li>span:first-child:not(:only-child){grid-column:1/-1;padding-top:8px}.bill li>.qty{margin-left:-12px}.bill li>span:only-child{grid-column:1/-1;padding:10px 0}}
+@media(max-width:350px){body{font-size:16px}h1,.ph h1,.reach h1,.edp h1{font-size:34px}h2{font-size:29px}.logo img{height:40px}
+.cmp{font-size:14px}.cmp th:first-child,.cmp td:first-child{width:34%}.cmp thead th{font-size:13px;letter-spacing:-.03em;padding-inline:0}
+.ord .big{font-size:20px}.demo{padding:18px 14px}.cash li{grid-template-columns:minmax(0,1fr) auto 62px;gap:4px}.slip{padding:14px}.cols{gap:28px 18px}}
+/* phones on their side: a slimmer header and a hero that fits the height */
+@media(min-width:560px) and (max-height:500px){
+.top>.in{min-height:58px}.logo img{height:38px}.menu,.nav a.btn{min-height:42px}html{scroll-padding-top:66px}
+.stage{display:flex;min-height:0;padding-block:22px 26px}.hero h1{padding-top:0;font-size:clamp(28px,4.300vw,38px);max-width:46vw}.hero .lead{font-size:16px;line-height:1.45;margin-top:12px;max-width:46vw}.hero .acts{margin-top:16px;max-width:50vw;gap:8px}.hero .btn{min-height:44px;padding:8px 16px;font-size:15px}
+.capw{--m:min(46vw,94vh);width:var(--m);right:2vw;top:50%;margin-top:calc(var(--m)*-.43)}
+.band{padding-block:52px}.fab{right:14px;bottom:14px}.fab>div{bottom:66px;max-height:calc(100vh - 146px);overflow:auto;overscroll-behavior:contain}.fab b{display:none}.fab a{min-height:50px;padding-block:5px}
+}
+</style>
+<style>
 /* ---- motion: every starting state sits under .fx, so without it the page is simply still and complete ---- */
 .wd{display:inline-block;overflow:hidden;vertical-align:top;padding:.02em .05em .16em;margin:-.02em -.05em -.16em}.wd>span{display:inline-block}
 .fx .wd>span{transform:translateY(118%);transition:transform 1s cubic-bezier(.16,.84,.24,1) calc(var(--i)*48ms)}.fx .on .wd>span{transform:none}

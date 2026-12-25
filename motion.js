@@ -80,7 +80,8 @@ const stage = byId('stage'), intro = byId('intro'), desk = byId('desk'), con = b
 let q = 0, mx = 0, my = 0, px = 0, py = 0, last = 0, lastY = -1, barH = 76;
 const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
 if (fine) addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive: true});
-function measure() { barH = document.querySelector('.top').offsetHeight; if (stage.offsetHeight) stage.style.setProperty('--st', Math.min(barH, innerHeight - stage.offsetHeight) + 'px'); dirty = true; }
+const touch = matchMedia('(pointer:coarse)').matches; let VH = innerHeight, VW = innerWidth;
+function measure() { if (!touch || innerWidth !== VW) { VH = innerHeight; VW = innerWidth; } barH = document.querySelector('.top').offsetHeight; if (stage.offsetHeight) stage.style.setProperty('--st', Math.min(barH, VH - stage.offsetHeight) + 'px'); dirty = true; }
 addEventListener('resize', measure, {passive: true}); document.fonts?.ready.then(measure);
 const set = (e, k, v) => { v = v.toFixed(4); if (e['_' + k] !== v) { e['_' + k] = v; e.style.setProperty('--' + k, v); } };
 function linked(y) {
@@ -93,7 +94,7 @@ function linked(y) {
   view.querySelectorAll('.abt').forEach(e => set(e, 's', clamp(y / 900)));
 }
 function hero(t, dt, y) {
-  const h = stage.offsetHeight || 700, goal = clamp((y - Math.max(0, h + barH - innerHeight) * .8) / (h * .72)), p = clamp(y / (innerHeight * .62));
+  const h = stage.offsetHeight || 700, goal = clamp((y - Math.max(0, h + barH - VH) * .8) / (h * .72)), p = clamp(y / (VH * .62));
   if (dirty || lastY !== y) { set(con, 'p', 1 - Math.pow(1 - p, 2)); con.classList.toggle('flat', p >= 1); }
   if (y > h * 1.5) return; // covered by the console
   q += (goal - q) * Math.min(1, dt * 9); if (Math.abs(goal - q) < .0005) q = goal;
