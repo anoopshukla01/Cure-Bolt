@@ -25,7 +25,7 @@ function split(h) {
   h.classList.remove('on'); h.textContent = '';
   words.forEach(w => { const a = document.createElement('span'), b = document.createElement('span'); a.className = 'wd'; b.textContent = w; b.style.setProperty('--i', i++); a.append(b); h.append(a, ' '); });
 }
-const UP = '.lead,.acts,.ready li,.ready .in>div>p,.feat>div,.steps li,.path li,.map li,.two li,.two p,.faq details,.tabs,.cmp tbody tr,.reach dl,.card,.edp .name,.next p';
+const UP = '.lead,.acts,.ready li,.ready .in>div>p,.feat>div,.steps li,.path li,.map li,.two li,.two p,.faq details,.tabs,.cmp tbody tr,.reach dl,.card,.svc a,.svc .more,.edp .name,.next p';
 function scan(box) {
   box.querySelectorAll('h1,h2').forEach(h => { if (!h.querySelector('.wd')) { split(h); seen.observe(h); } });
   box.querySelectorAll(UP).forEach(e => { if (e.closest('.demo,.console,.card .card')) return; if (!e.classList.contains('up')) { e.classList.add('up'); seen.observe(e); } });

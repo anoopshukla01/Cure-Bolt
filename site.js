@@ -36,6 +36,12 @@ const ED = {
     f: 'Everything in Retail, and', feats: [['Party rates and schemes', 'PTR, PTS and special rates by party. Schemes such as 10+1 are worked out as you enter the quantity.'], ['Licence check', 'Each party has a drug licence number and expiry date. Billing stops when the licence has expired.'], ['Orders from the field', 'Sales staff send orders from their phone, and the office turns them into bills.'], ['Godown and dispatch', 'Stock by godown and rack, pick lists, route-wise dispatch and delivery status.'], ['Credit and collections', 'Credit limit and days for each party, outstanding by age, and collection lists by route.'], ['E-invoice, e-way bill and recall', 'Data prepared for e-invoices and e-way bills. For a batch recall, find every party that received it.']],
     nh: 'Not sure which edition fits?', np: 'See every feature of Mini, Retail and Wholesale side by side.', na: ['Compare the editions', '#medical-stores']}
 };
+/* ============ OTHER SERVICES: add a line here when CureBolt starts offering something new ============
+   [name, what it is, option chosen in the enquiry form] */
+const SERVICES = [
+  ['Websites', 'Business websites with enquiry forms, booking, catalogues or payments. We can also take over and manage a website you already have.', 'A new website'],
+  ['Apps', 'Mobile apps for customers, patients or staff, such as medicine orders, appointments and deliveries.', 'A mobile app']
+];
 /* comparison table: [feature, Mini, Retail, Wholesale]; 1 = included, 0 = not included, or a short text */
 const CMP = {
   'Counter': [['Billing counters', 'One', 'Many', 'Many'], ['Barcode, strip and loose sale', 1, 1, 1], ['Schedule H1 register', 1, 1, 1], ['Day closing', 1, 1, 1], ['Staff logins and edit history', 0, 1, 1]],
@@ -72,12 +78,14 @@ const SC = [
 all('[data-eds]').forEach(e => e.innerHTML = Object.keys(ED).map((k, i) => `<a class="ed" style="--i:${i};--k:${i}" href="#${k}">${SC[i]}<div><h3>${ED[k].name}</h3><p>${ED[k].card}</p><span>See ${ED[k].name}</span></div></a>`).join(''));
 $('cmp').innerHTML = '<thead><tr><th scope="col"><span style="position:absolute;clip-path:inset(50%)">Feature</span></th>' + Object.keys(ED).map(k => `<th scope="col"><a href="#${k}">${ED[k].name}</a></th>`).join('') + '</tr></thead>' + Object.entries(CMP).map(([g, rows]) => `<tbody><tr class="g"><th colspan="4" scope="rowgroup">${g}</th></tr>${rows.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(c => `<td>${c === 1 ? tick : c === 0 ? '<span class="no" role="img" aria-label="Not included">–</span>' : c}</td>`).join('')}</tr>`).join('')}</tbody>`).join('') + `<tbody><tr class="g"><th colspan="4" scope="rowgroup">Pricing</th></tr><tr><td>Price</td>${Object.keys(ED).map(k => `<td><a href="#contact" data-need="${ED[k].need}" aria-label="${ED[k].name} price: click for enquiry">Click for enquiry</a></td>`).join('')}</tr></tbody>`;
 
+$('svc').innerHTML = SERVICES.map(([n, t, need]) => `<a href="#contact" data-need="${need}"><h3>${n}</h3><p>${t}</p><span>Click for enquiry</span></a>`).join('') + '<p class="more lead">More services will be added over time. If you need something that is not listed here, <a href="#contact" data-need="Another service" style="display:inline;padding:0;border:0;color:var(--link);text-decoration:underline">ask us</a>.</p>';
+
 /* ---- pages ---- */
 const views = all('.view'), topbar = document.querySelector('.top');
 function closeMenus() { topbar.classList.remove('open'); $('menu').setAttribute('aria-expanded', 'false'); $('drop').classList.remove('open'); $('dropb').setAttribute('aria-expanded', 'false'); fab(false); }
 function fab(open) { $('fab').classList.toggle('open', open); $('fabb').setAttribute('aria-expanded', open); $('fabb').setAttribute('aria-label', open ? 'Close contact options' : 'Contact CureBolt'); }
 function route(first) {
-  const h = location.hash.slice(1), ed = ED[h] ? h : '', v = views.find(x => x.dataset.view === (ed ? 'edition' : h)) || views[0];
+  const h = location.hash.slice(1).replace(/^websites$/, 'services'), ed = ED[h] ? h : '', v = views.find(x => x.dataset.view === (ed ? 'edition' : h)) || views[0];
   views.forEach(x => x.hidden = x !== v);
   if (ed) edition(ed);
   document.title = ed ? `${ED[ed].name} edition, CureBolt` : v.dataset.title || 'CureBolt';
@@ -219,6 +227,13 @@ let uid = 0;
 const pic = k => `<svg viewBox="0 0 300 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[k].replaceAll('SKY', 'sky' + ++uid)}</svg>`;
 const phone = k => { const [a, b, n, , h, , c] = kinds[k]; return `<div class="phone" aria-hidden="true"><b style="color:${a}">${n}</b>${pic(k)}<div class="pp" style="background:${b}"><h3 style="color:${a}">${h}</h3><span class="cta" style="background:${a}">${c}</span></div></div>`; };
 $('phones').innerHTML = Object.keys(kinds).map(phone).join('');
+/* app concepts: [accent, tint, app name, line under it, large figure and its label, rows, button] */
+const APPS = [
+  ['#0f6f69', '#e3f3f1', 'Your Pharmacy', 'Medicines due soon', '', '', [['Metformin 500 mg', '2 strips', '3 days'], ['Amlodipine 5 mg', '1 strip', '3 days'], ['Pantoprazole 40 mg', '1 strip', '9 days']], 'Reorder two medicines'],
+  ['#23408e', '#eaf0f9', 'Your Hospital', 'Appointment today', '14', 'Your token. The doctor is seeing token 11.', [['Consultation', 'Room 4', '11:30 am'], ['Blood report', 'Uploaded', 'Ready']], 'Show directions'],
+  ['#1c4a86', '#e6edf6', 'Your Deliveries', 'Route for today', '', '', [['Medical store A', '12 cartons', 'Delivered'], ['Nursing home C', '4 cartons', 'Next stop'], ['Medical store D', '7 cartons', '4.2 km']], 'Mark as delivered']
+];
+$('apps').innerHTML = APPS.map(([a, b, n, t, f, l, rows, c]) => `<div class="phone appx" aria-hidden="true" style="--a:${a};--b:${b}"><header><b>${n}</b>${t}</header>${f ? `<div class="big"><strong>${f}</strong>${l}</div>` : ''}<ul>${rows.map(x => `<li><span>${x[0]}<small>${x[1]}</small></span><em>${x[2]}</em></li>`).join('')}</ul><span class="cta">${c}</span></div>`).join('');
 function site(k) {
   S.web = k; const [a, b, n, nav, h, p, c, g] = kinds[k];
   $('tabs').innerHTML = Object.keys(kinds).map(x => `<button data-t="${x}" aria-pressed="${x === k}">${x}</button>`).join('');
