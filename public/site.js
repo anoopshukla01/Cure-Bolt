@@ -242,7 +242,7 @@ function site(k) {
 }
 $('tabs').onclick = e => { const k = e.target.dataset.t; if (k) { site(k); refocus(`[data-t="${k}"]`); } };
 
-/* ---- enquiry: one press sends it to CureBolt's email and WhatsApp ---- */
+/* ---- enquiry: one press sends it to CureBolt's email and Google Sheet; the visitor can add WhatsApp with a second press ---- */
 let ticket = '';
 const newTicket = () => ticket = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 $('form').onsubmit = async e => {
@@ -251,6 +251,8 @@ $('form').onsubmit = async e => {
   $('e-name').textContent = v('name') ? '' : 'Enter your name.'; $('e-phone').textContent = reach ? '' : c ? 'Check this. Enter a 10-digit mobile number or an email address.' : 'Enter a phone number or email so we can reply.';
   ['name', 'phone'].forEach(i => $('f-' + i).setAttribute('aria-invalid', !!$('e-' + i).textContent));
   if (!v('name') || !reach) { $(v('name') ? 'f-phone' : 'f-name').focus(); return; }
+  const t = `Name: ${v('name')}\nPhone or email: ${c}\n${v('org') ? `Business: ${v('org')}\n` : ''}Interested in: ${v('need')}${v('msg') ? `\n\n${v('msg')}` : ''}`;
+  $('wa').href = $('okwa').href = wa('Hello CureBolt, here is my enquiry.\n\n' + t);
   $('fail').hidden = true; $('send').disabled = true; $('send').textContent = 'Sending…';
   let sent = false; const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 30000);
   if (ENQUIRY) try { // plain text, because the script cannot answer the extra check that browsers make for JSON
@@ -259,8 +261,7 @@ $('form').onsubmit = async e => {
   } catch { }
   clearTimeout(timer); $('send').disabled = false; $('send').textContent = 'Submit enquiry';
   if (sent) { $('okt').textContent = 'Thank you, ' + v('name'); $('form').hidden = true; $('ok').hidden = false; $('ok').focus(); ticket = ''; return; }
-  const t = `Name: ${v('name')}\nPhone or email: ${c}\n${v('org') ? `Business: ${v('org')}\n` : ''}Interested in: ${v('need')}${v('msg') ? `\n\n${v('msg')}` : ''}`;
-  $('wa').href = wa('Hello CureBolt, here is my enquiry.\n\n' + t); $('mail').href = `mailto:${EMAIL}?subject=${encodeURIComponent('Enquiry: ' + v('need'))}&body=${encodeURIComponent(t)}`;
+  $('mail').href = `mailto:${EMAIL}?subject=${encodeURIComponent('Enquiry: ' + v('need'))}&body=${encodeURIComponent(t)}`;
   $('failt').textContent = ENQUIRY ? 'Your enquiry could not be sent. Check your internet connection and press Submit again, or send it yourself:' : 'Send your enquiry to us in one of these ways:';
   $('fail').hidden = false; $('fail').scrollIntoView({block: 'nearest'});
 };
