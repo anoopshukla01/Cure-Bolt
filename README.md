@@ -34,7 +34,7 @@ Commit `public/` together with your change.
 
 ## Good to know
 
-- The enquiry form sends to `server/enquiry.gs`, a Google Apps Script in the account cureboltsupport@gmail.com. The script saves each enquiry in a Google Sheet, emails CureBolt and sends a WhatsApp message. Its web address goes in `ENQUIRY` at the top of `public/site.js`, followed by `npm run build`. If it cannot be reached, visitors are offered WhatsApp and email. The WhatsApp token belongs in the script's properties, never in this repository.
+- The enquiry form sends to `server/enquiry.gs`, a Google Apps Script in the account cureboltsupport@gmail.com. The script saves each enquiry in a Google Sheet, emails CureBolt and sends a WhatsApp message. Its web address goes in `ENQUIRY` at the top of `public/site.js`, followed by `npm run build`. If it cannot be reached, visitors are asked to try again or call. The WhatsApp token belongs in the script's properties, never in this repository.
 - The software screens are demos with sample data. Mark features that are not ready as "Coming soon".
 - Prices are not shown. Visitors see "Click for enquiry".
 - Do not add ratings or reviews to the page data unless they come from real customers. Search engines penalise invented ones.

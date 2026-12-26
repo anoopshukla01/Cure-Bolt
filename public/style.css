@@ -201,5 +201,4 @@ form input,form select,form textarea{width:100%;min-height:52px;padding:11px 14p
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .btn:disabled{opacity:.65;cursor:progress}
 form [aria-invalid=true]{border-color:var(--red)}
-.fail p{color:var(--red);font-weight:500;margin-bottom:14px}.fail .acts{margin-top:0}
-.sent{padding:26px 0;text-align:center}.sent:focus{outline:0}.sent[hidden]{display:none}.sent svg{width:76px;height:76px;display:block;margin:0 auto 22px}.sent h2{overflow-wrap:anywhere}.sent .lead{margin:14px auto 28px}
+#result{margin-top:18px;padding:16px 18px;border-radius:8px;font-weight:500;overflow-wrap:anywhere}#result.good{background:#d7f1f0;color:#0b2756}#result.bad{background:#fdeeea;color:var(--red)}
