@@ -1,20 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CureBolt | Medical store and hospital software</title>
-<meta name="claude:search" content="Company website for CureBolt: medical store management software in Mini, Retail and Wholesale editions, hospital management software, and other services, including websites and apps. Visitors try a working pharmacy console, compare editions, use a hospital bed board, preview website and app concepts and prepare an enquiry. White, navy and teal with the logo, a cloud with a medical cross and bolt, animated in 3D as you scroll. Also: corporate site, pharmacy software, HMS, web agency.">
-<meta name="description" content="CureBolt builds medical store software in Mini, Retail and Wholesale editions, hospital management software, and other services including websites and apps.">
-<link rel="canonical" href="https://curebolt.store/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="CureBolt"><meta property="og:url" content="https://curebolt.store/">
-<meta property="og:title" content="CureBolt | Medical store and hospital software"><meta property="og:description" content="Medical store software in Mini, Retail and Wholesale editions, hospital management software, websites and apps.">
-<meta property="og:image" content="https://curebolt.store/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
-<style>
+/* Hanken Grotesk, SIL Open Font License 1.1, (c) The Hanken Grotesk Project Authors */
+@font-face{font-family:"Hanken Grotesk";font-weight:100 900;font-display:swap;src:url(/hanken-grotesk.woff2) format("woff2")}
 /* Colours come from the CureBolt logo: navy ink, teal, white. Teal text uses the darker #007c80 so it stays readable. Red is only for warnings. */
 :root{color-scheme:light;--bg:#fff;--pane:#fff;--ink:#0b2756;--soft:#4d6084;--line:#d5e1ea;--link:#007c80;--teal:#02b0af;--red:#c4321a}
 .ui{--tint:#eef7f8;background:#fff;color:var(--ink)}
@@ -32,12 +17,6 @@ p{margin:0;max-width:62ch}ul,ol,dl{margin:0;padding:0;list-style:none}a{color:va
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
-</style>
-<script>try{if(matchMedia('(prefers-reduced-motion:no-preference)').matches&&'IntersectionObserver'in window&&localStorage.getItem('cb-motion')!=='off')document.documentElement.classList.add('fx')}catch(e){document.documentElement.classList.add('fx')}setTimeout(function(){if(!window.cbMotion)document.documentElement.classList.remove('fx')},5000)</script>
-</head>
-<body>
-
-<style>
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:19;background:#fff;color:#0b2756;padding:10px}
 .top{position:sticky;top:0;z-index:15;background:#fff;border-bottom:1px solid var(--line);padding-inline:max(5vw,20px)}
 .top>.in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
@@ -48,22 +27,6 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .drop div a{display:block;padding:12px 14px;border-radius:8px}.drop div a:hover{background:#eef7f8}.drop small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
 .menu{display:none}
 @media(max-width:940px){.menu{display:block;min-height:44px;padding:0 18px;background:none;border:1px solid #93a9c6;border-radius:10px;font-weight:600}.nav{display:none}.top.open>.in{flex-wrap:wrap}.top.open .nav{display:grid;width:100%;padding-bottom:22px;gap:0;max-height:calc(100vh - 90px);overflow:auto}.nav>a:not(.btn){border-top:1px solid var(--line);min-height:52px}.drop>button{display:none}.drop>div,.drop.open>div{display:block;position:static;width:auto;border:0;padding:0;box-shadow:none;background:none}.drop div a{padding:12px 0;border-top:1px solid var(--line)}.nav a.btn{margin-top:10px;min-height:50px}}
-</style>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="tick" viewBox="0 0 20 20"><path d="M4 10.500l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
-<a class="skip" href="#home">Go to the home page</a>
-<header class="top"><div class="in">
-  <a class="logo" href="#home"><img src="logo.svg" width="1308" height="310" alt="CureBolt home"></a>
-  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav class="nav" id="nav" aria-label="Main">
-    <div class="drop" id="drop"><button id="dropb" aria-expanded="false">Store software <svg viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.600"/></svg></button><div><a href="#mini">Mini<small>One counter, one store</small></a><a href="#retail">Retail<small>Busy pharmacies and chains</small></a><a href="#wholesale">Wholesale<small>Distributors and stockists</small></a><a href="#medical-stores">Compare all three<small>Every feature, side by side</small></a></div></div>
-    <a href="#hospitals">Hospitals</a><a href="#services">Other services</a><a href="#company">Company</a><a class="btn" href="#contact">Book a demo</a></nav>
-</div></header>
-
-<main>
-<!-- ================= HOME ================= -->
-<div class="view" data-view="home" data-title="CureBolt | Medical store and hospital software">
-<style>
 .hero{position:relative;padding:0 max(5vw,20px);background:linear-gradient(#dcf1f2,#f1f9fa 46%,#fff 92%);isolation:isolate;overflow-x:clip}
 .stage{position:sticky;top:var(--st,76px);z-index:0;display:flex;align-items:center;min-height:min(calc(100vh - 206px),780px);padding-block:clamp(36px,4vw,60px)}.stage>.in{width:100%}
 .capw{position:absolute;z-index:-1;right:max(-24px,calc(50vw - 720px));top:50%;width:min(58vw,880px);aspect-ratio:1000/858;margin-top:calc(min(58vw,880px)*-.43);will-change:transform}
@@ -97,95 +60,33 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .under{margin-top:18px}
 @media(max-width:860px){.console>.ui{grid-template-columns:minmax(0,1fr);min-height:0}.side{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;padding:10px}.side b{display:none}.side button{padding:0 10px}.pane{padding:20px 16px}}
 @media(max-width:1000px){.hero .lead{max-width:34ch}}@media(max-width:700px){.stage{display:block;min-height:0;padding-block:8px 40px}.capw{width:104vw;right:calc(50% - 52vw);top:-10px;margin-top:0}.hero h1{padding-top:86vw}.hero h1,.hero .lead{max-width:none}.console{padding:5px;border-radius:15px}.side button{font-size:14px;padding:0 8px}}
-</style>
-<section class="hero"><div class="stage" id="stage"><div class="capw" id="capw"><img src="mark.webp" width="1680" height="1440" alt="The CureBolt logo in 3D: a navy cloud around a teal medical cross that ends in a lightning bolt, with capsules floating around it"><canvas id="caps" aria-hidden="true"></canvas><canvas id="capc" aria-hidden="true"></canvas></div><div class="in" id="intro">
-  <h1>Software that runs medical stores and hospitals</h1>
-  <p class="lead">Store software in three editions: Mini, Retail and Wholesale. Hospital software on one patient record. And other services, including websites and apps.</p>
-  <div class="acts"><a class="btn" href="#contact">Book a demo</a><a class="btn line" href="#medical-stores">Compare the editions</a></div></div></div>
-  <div class="in desk" id="desk"><div class="console" id="console"><div class="ui">
-    <div class="side" id="side"><b>Sample Medicos<small>Retail edition</small></b><button data-p="today">Today</button><button data-p="billing">Billing</button><button data-p="expiry">Expiry</button><button data-p="suppliers">Suppliers</button></div>
-    <div class="pane" data-pane="today"><h3>Today</h3><dl class="kpi"><div><dt>Sales</dt><dd id="k-sales"></dd></div><div><dt>Bills</dt><dd id="k-bills"></dd></div><div><dt>Average bill</dt><dd id="k-avg"></dd></div><div><dt>Credit to collect</dt><dd>₹23,150</dd></div></dl>
-      <div class="day"><div><h4>Sales by hour <span id="hourt"></span></h4><div class="hours" id="hours"></div><div class="ax"><span>9 am</span><span>1 pm</span><span>5 pm</span><span>9 pm</span></div></div><div><h4>Needs attention</h4><div class="todo" id="todo"></div></div></div></div>
-    <div class="pane" data-pane="billing" hidden><h3 id="billno"></h3><div class="panes"><div class="pick"><label for="find" class="note">Find a medicine</label><input id="find" type="search" autocomplete="off" placeholder="Type a name"><div id="items"></div></div>
-      <div class="bill"><ul id="lines"></ul><div class="rx" id="rx" hidden><span>Cefixime is a Schedule H1 medicine. Record who it is for.</span><label for="patient" class="note">Patient</label><input id="patient" autocomplete="off"><label for="doctor" class="note">Prescribing doctor</label><input id="doctor" autocomplete="off"></div><dl class="sum" id="sum"></dl><button class="btn" id="save">Save bill</button><p class="say" id="say" role="status"></p></div></div></div>
-    <div class="pane" data-pane="expiry" hidden><h3>Stock expiring in the next six months</h3><div class="exp"><div class="months" id="months"></div><div class="batch" id="batch" aria-live="polite"></div></div></div>
-    <div class="pane" data-pane="suppliers" hidden><h3>Supplier bills to pay</h3><ul class="sup" id="sup"></ul><p class="suptot" id="suptot" role="status"></p></div>
-  </div></div>
-  <p class="note under">This is a working preview. Open Billing and make a bill, or open Expiry and pick a month. All data shown is sample data.</p>
-</div></section>
-
-<style>
 .eds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:end;margin-top:clamp(36px,4vw,56px)}
 .ed{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;text-decoration:none;color:#0b2756;background:#fff}.ed:nth-child(1){border:1px solid var(--line)}.ed:nth-child(2){background:#00777b;color:#fff}.ed:nth-child(3){background:#0b2756;color:#fff}.ph .ed:nth-child(3){background:#0b2756}
 .ed svg.sc{display:block;width:100%;height:230px}.ed:nth-child(2) svg.sc{height:310px}.ed:nth-child(3) svg.sc{height:390px}
 .ed>div{padding:26px 28px 28px}.ed h3{font-size:36px;letter-spacing:-.035em}.ed p{margin-top:10px;min-height:4.700em}.ed span{display:inline-block;margin-top:18px;font-weight:600;text-decoration:underline;text-underline-offset:5px}.ed:hover span{text-decoration-thickness:3px}
 .edh{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 64px;align-items:end}.edh .lead{margin:0}
 @media(max-width:860px){.eds{grid-template-columns:minmax(0,1fr)}.ed:nth-child(n) svg.sc{height:220px}.ed p{min-height:0}.edh{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band light" style="margin-top:clamp(64px,8vw,120px)"><div class="in"><div class="edh"><h2>Three editions. Take the one that fits your business today.</h2><p class="lead">The item list, bills and records work the same way in each, so moving up later does not mean starting again.</p></div><div class="eds" data-eds></div></div></section>
-
-<style>
 .move .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,96px);align-items:center}
 .map{border:1px solid var(--line);border-radius:18px;background:var(--pane);padding:10px 26px}.map li{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1.150fr);align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}.map li:last-child{border:0}.map li:first-child{color:var(--soft);font-size:15px}
 .map span:first-child{color:var(--soft);overflow-wrap:anywhere}.map svg{width:100%;height:12px}.map b{font-weight:600}
 @media(max-width:860px){.move .in{grid-template-columns:minmax(0,1fr)}.map{padding:6px 18px}.map li{grid-template-columns:minmax(0,1fr) 28px minmax(0,1.150fr)}}
-</style>
-<section class="band move"><div class="in"><div><h2>Bring your old records with you</h2><p class="lead">Already on Marg, Busy, Tally or Excel? Send us an export. We match each column, show you what will move and what will not, and you check it before you switch.</p><div class="acts"><a class="btn" href="#contact">Ask about moving</a></div></div>
-  <ul class="map" id="map"></ul></div></section>
-
-<style>
 .share .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,96px);align-items:center}
 .slips{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}.slip{grid-row:1;background:#fff;color:#0b2756;padding:24px 24px 28px;font-size:15px;box-shadow:0 24px 50px -10px rgba(4,16,40,.6);min-height:300px;border-radius:4px}
 .slip:nth-child(1){grid-column:1/8;z-index:1}.slip:nth-child(2){grid-column:4/11;margin-top:78px;background:#c8edec;z-index:2}.slip:nth-child(3){grid-column:6/13;margin-top:156px;background:#dce7f5;z-index:3}
 .slip b{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid #0b2756}.slip div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dotted #93a9c6}.slip .tot{font-weight:600;border-bottom:3px double #0b2756}
 @media(max-width:900px){.share .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.slip{padding:16px;min-height:0}.slip:nth-child(n){grid-column:1/-1;grid-row:auto;margin-top:0}.slip:nth-child(2){margin:-6px 0 0 14px}.slip:nth-child(3){margin:-6px 0 0 28px}}
-</style>
-<section class="band dark share"><div class="in"><div><h2>For hospitals, the pharmacy is only the start</h2><p class="lead">The doctor writes a medicine once. It reaches the pharmacy counter, the stock goes down, and the amount is already on the patient's bill. Registration, beds, lab and discharge share the same record.</p><div class="acts"><a class="btn" href="#hospitals">See the hospital software</a></div></div>
-  <div class="slips" role="img" aria-label="Three bill copies: a prescription for two medicines, the pharmacy bill for them at 412 rupees, and the hospital bill including that 412 rupees"><div class="slip"><b>Prescription</b><div><span>Pantoprazole 40 mg</span></div><div><span>Amlodipine 5 mg</span></div></div><div class="slip"><b>Pharmacy bill</b><div><span>Pantoprazole 40 mg</span><span>₹310</span></div><div><span>Amlodipine 5 mg</span><span>₹102</span></div></div><div class="slip"><b>Hospital bill</b><div><span>Consultation</span><span>₹500</span></div><div><span>Pharmacy</span><span>₹412</span></div><div class="tot"><span>Total</span><span>₹912</span></div></div></div></div></section>
-
-<style>
 .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}.phone{border:7px solid #0b2756;border-radius:30px;background:#fff;color:#171c26;overflow:hidden;font-size:14px;box-shadow:0 34px 70px -20px rgba(11,39,86,.42)}.phones .phone:nth-child(2){margin-top:44px}.phones .phone:nth-child(3){margin-top:88px}
 .phone b{display:block;padding:16px 14px 11px;font-weight:600}.phone .pp{padding:18px 14px 16px}.phone h3{font-size:21px;line-height:1.12;margin-bottom:16px}.phone svg{display:block;width:100%;height:150px}.phone .cta{display:block;padding:11px 8px;text-align:center;color:#fff;font-weight:600;border-radius:6px}
 .webs .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5vw,80px);align-items:center}
 @media(max-width:940px){.webs .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 24px}.phones .phone:nth-child(n){flex:0 0 220px;margin-top:0;scroll-snap-align:center}}
-</style>
-<section class="band webs"><div class="in"><div><h2>Other services: websites and apps</h2><p class="lead">We design, build and manage websites and mobile apps for pharmacies, hospitals and other businesses. More services will follow.</p><div class="acts"><a class="btn" href="#services">See other services</a></div><p class="note" style="margin-top:22px">Website concepts, not client work.</p></div><div class="phones" id="phones" tabindex="0" aria-label="Three website concepts"></div></div></section>
-
-<style>
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;margin-top:52px;counter-reset:s}.steps li{counter-increment:s;border-top:2px solid var(--link);padding-top:20px}.steps li::before{content:counter(s);font-size:46px;font-weight:600;line-height:1;letter-spacing:-.04em;color:var(--link);display:block;margin-bottom:26px}.steps p{color:var(--soft);margin-top:10px}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr);gap:28px}}
-</style>
-<section class="band light"><div class="in"><h2>How a project runs</h2><ol class="steps"><li><h3>We learn your work</h3><p>We sit with the people at the counter, the ward or the front desk and note how the day really goes.</p></li><li><h3>You approve the scope</h3><p>You get a written list of what will be delivered, what it costs and when, before any work starts.</p></li><li><h3>We set up and train</h3><p>We load your data, configure the system and train your staff on their own screens.</p></li><li><h3>We stay with it</h3><p>After launch we handle fixes, updates and changes, so you always have someone to call.</p></li></ol></div></section>
-
-<style>
 .faq .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 72px}details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font-size:20px;font-weight:600;letter-spacing:-.015em;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:hover{color:var(--link)}summary::after{content:"";flex:none;width:11px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-6px 6px 0}details[open] summary::after{transform:rotate(225deg);margin-top:6px}details p{padding:0 40px 26px 0;color:var(--soft)}
 @media(max-width:860px){.faq .in{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band faq"><div class="in"><h2>Questions store owners ask</h2><div>
-  <details open><summary>Which edition should I choose?</summary><p>Choose Mini for one store with one billing counter. Choose Retail when you have several counters, staff logins, customer credit or more than one branch. Choose Wholesale if you sell to other medical stores.</p></details>
-  <details><summary>Can I start with Mini and move up later?</summary><p>Yes, that is how the editions are designed. Your medicines, stock, parties and old bills stay in place, and the extra screens are switched on.</p></details>
-  <details><summary>Can you move my data from my present software?</summary><p>Most billing software can export items, parties and stock to Excel. Send us a sample export, and we will tell you what can be moved before you decide.</p></details>
-  <details><summary>Does it keep the Schedule H1 register?</summary><p>Yes. When a bill has a Schedule H1 medicine, the patient and prescribing doctor are asked for at the counter, and the register entry is made from that bill.</p></details>
-  <details><summary>What does it cost?</summary><p><a href="#contact">Click for enquiry</a> and tell us the edition, the number of counters and the number of branches. We will reply with a written quotation.</p></details>
-</div></div></section>
-</div>
-
-<!-- ================= COMPARE EDITIONS ================= -->
-<div class="view" data-view="medical-stores" data-title="Medical store software, CureBolt" hidden>
-<style>
 .ph,.abt{background:linear-gradient(#dcf1f2,#f1f9fa 50%,#fff)}.ph{padding-block:clamp(56px,7vw,104px)}.ph .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 64px;align-items:end}.ph h1{font-size:clamp(38px,4.900vw,66px)}.ph .acts{margin-top:26px}@media(max-width:900px){.ph .in{grid-template-columns:minmax(0,1fr)}}
 .cmp{table-layout:fixed;width:100%;border-collapse:collapse;margin-top:44px}.cmp th,.cmp td{padding:15px 14px;border-bottom:1px solid var(--line);text-align:center;font-weight:400}.cmp th:first-child,.cmp td:first-child{text-align:left;padding-left:0;width:43%}.cmp thead th{font-size:clamp(17px,2.400vw,30px);font-weight:600;letter-spacing:-.03em;position:sticky;top:76px;background:var(--bg);z-index:2}.cmp thead a{color:var(--ink);text-underline-offset:5px}.cmp .g th{padding-top:40px;font-size:20px;font-weight:600;border-bottom:2px solid var(--link)}.cmp svg{width:20px;height:20px;color:var(--link);vertical-align:middle}.cmp .no{color:var(--soft)}
 @media(max-width:600px){.cmp{font-size:15px}.cmp th,.cmp td{padding:12px 4px}.cmp thead th{font-size:14px;letter-spacing:-.02em}.cmp th:first-child,.cmp td:first-child{width:36%}}
 .ready .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px}.ready li{padding:18px 0;border-bottom:1px solid var(--line);font-size:19px}.ready li:first-child{border-top:1px solid var(--line)}.ready p{margin-top:18px;color:var(--soft)}@media(max-width:820px){.ready .in{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band ph" style="padding-bottom:0"><div class="in"><h1>Medical store software in three sizes</h1><div><p class="lead">Mini runs one counter. Retail runs a busy pharmacy or a chain. Wholesale runs a distribution business.</p></div></div><div class="in" style="display:block"><div class="eds" data-eds></div></div></section>
-<section class="band"><div class="in"><h2>Compare the editions</h2><table class="cmp" id="cmp"></table></div></section>
-<section class="band light ready"><div class="in"><div><h2>To start, keep these ready</h2><p>If you use billing software already, include an export from it.</p></div><ul><li>Current stock list with batch numbers, expiry dates and MRP</li><li>Supplier and credit customer list with opening balances</li><li>GSTIN, drug licence numbers and the registered pharmacist's details</li><li>Your printer model and the bill size you use</li></ul></div></section>
-</div>
-
-<!-- ================= ONE EDITION (filled from the data below) ================= -->
-<div class="view" data-view="edition" hidden>
-<style>
 .edp .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:center}.edp h1{font-size:clamp(38px,4.600vw,62px)}.edp .lead{margin-top:22px}.price{margin-top:22px;font-size:18px}.price a,.cmp td a{font-weight:600;text-underline-offset:4px}.edp .name{color:var(--link)!important;display:inline-block;margin-bottom:18px;font-weight:600;font-size:20px;color:var(--link)}
 .demo{border-radius:18px;padding:28px;box-shadow:0 50px 100px -20px rgba(11,39,86,.42),0 0 0 9px #0b2756}.demo h3{margin-bottom:6px}.demo>p{color:var(--soft);font-size:16px}
 .cash li{display:grid;grid-template-columns:minmax(0,1fr) auto 86px;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:3px 0}.cash li>:last-child{text-align:right;font-variant-numeric:tabular-nums}.cash ul{margin-top:16px}
@@ -196,31 +97,11 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @media(max-width:900px){.edp .in{grid-template-columns:minmax(0,1fr)}.demo{padding:20px 16px;box-shadow:0 0 0 5px #0b2756}}
 .feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(32px,6vw,88px);margin-top:48px}.feat div{border-top:1px solid var(--line);padding-block:26px 34px}.feat p{color:var(--soft);margin-top:10px}@media(max-width:700px){.feat{grid-template-columns:minmax(0,1fr)}}
 .next .in{display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between;align-items:center}.next .acts{margin:0}.next p{margin-top:14px;color:var(--soft)}.next .in>div:first-child{max-width:680px}
-</style>
-<section class="band ph edp"><div class="in"><div><span class="name" id="ed-name"></span><h1 id="ed-h"></h1><p class="lead" id="ed-p"></p><div class="acts"><a class="btn" href="#contact" id="ed-cta">Book a demo</a><a class="btn line" href="#medical-stores">Compare the editions</a></div><p class="price">Pricing: <a href="#contact" id="ed-price">Click for enquiry</a></p></div><div><div class="demo ui" id="ed-demo"></div><p class="note" style="margin-top:26px">Sample data. Try changing it.</p></div></div></section>
-<section class="band light"><div class="in"><h2 id="ed-f"></h2><div class="feat" id="ed-feat"></div></div></section>
-<section class="band next"><div class="in"><div><h2 id="ed-nh"></h2><p id="ed-np"></p></div><div class="acts"><a class="btn" id="ed-na"></a></div></div></section>
-</div>
-
-<!-- ================= HOSPITALS ================= -->
-<div class="view" data-view="hospitals" data-title="Hospital software, CureBolt" hidden>
-<style>
 .beds{margin-top:44px;border-radius:18px;box-shadow:0 0 0 9px #0b2756;overflow:hidden}.ward{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px 24px;padding:24px 28px;border-bottom:1px solid var(--line)}.ward small{display:block;color:var(--soft);font-size:14px;margin-top:4px}.ward>div:last-child{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
 .bed{min-height:60px;border:1px solid #0b2756;border-radius:8px;background:none;padding:6px 10px;text-align:left;font-size:14px;line-height:1.25}.bed b{display:block;font-size:16px;font-weight:600}.bed.use{background:#0b2756;color:#fff}.bed.out{background:#c8edec;border-color:#c8edec}.bed.clean{border:1px dashed #7c90ad;color:var(--soft)}.bed[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--red)}
 .info{padding:22px 28px;display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline}@media(max-width:700px){.beds{box-shadow:0 0 0 5px #0b2756}.ward{grid-template-columns:minmax(0,1fr);padding:18px 16px}.info{padding:18px 16px}}
 .path{margin-top:52px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.path li{padding:0 18px 0 0;position:relative}.path li::before{content:"";display:block;width:17px;height:17px;border-radius:50%;background:var(--link);margin-bottom:22px}.path li::after{content:"";position:absolute;left:17px;right:0;top:8px;border-top:1px solid var(--link)}.path li:last-child::after{display:none}.path h3{font-size:20px}.path p{margin-top:8px;font-size:16px;color:var(--soft)}
 @media(max-width:1000px){.path{grid-template-columns:minmax(0,1fr)}.path li{padding:0 0 26px 38px}.path li::before{position:absolute;left:0;top:3px}.path li::after{left:8px;right:auto;top:20px;bottom:-3px;border-top:0;border-left:1px solid var(--link)}}
-</style>
-<section class="band ph" style="padding-bottom:0"><div class="in"><h1>Hospital software built around one patient record</h1><div><p class="lead">For nursing homes, clinics with beds and multi-speciality hospitals. Every department has its own screen and writes to the same record.</p><div class="acts"><a class="btn" href="#contact" data-need="Hospital software">Book a demo</a></div></div></div></section>
-<section class="band"><div class="in"><h2>Know which bed is free without calling the ward</h2><p class="lead">Admissions, nursing and housekeeping update the same board. Select a bed to see its status.</p><div class="beds ui"><div id="wards"></div><div class="info" id="bedinfo" aria-live="polite"></div></div><p class="note" style="margin-top:24px">Sample hospital with 28 beds.</p></div></section>
-<section class="band light"><div class="in"><h2>One visit, from the front desk to discharge</h2><ol class="path"><li><h3>Registration</h3><p>Patient ID, contact details, token and doctor's queue.</p></li><li><h3>Consultation</h3><p>History, vitals, diagnosis and prescription.</p></li><li><h3>Lab</h3><p>Orders reach the lab, and reports return to the doctor.</p></li><li><h3>Admission</h3><p>Bed, nursing notes, medicine chart and procedures.</p></li><li><h3>Billing</h3><p>Charges from every department on one running bill.</p></li><li><h3>Discharge</h3><p>Summary, medicines, follow-up date and final bill.</p></li></ol></div></section>
-<section class="band"><div class="in"><h2>What it covers</h2><div class="feat"><div><h3>Front desk and OPD</h3><p>Appointments, walk-in tokens, doctor schedules, consultation fees and follow-up visits.</p></div><div><h3>Admissions and nursing</h3><p>Bed allotment and transfer, vitals, medicine charts, diet and shift handover notes.</p></div><div><h3>Laboratory and imaging</h3><p>Test orders, sample tracking, reference ranges and reports with the approving doctor's name.</p></div><div><h3>Hospital pharmacy</h3><p>The Retail edition's counter, connected to prescriptions, wards and the patient's bill.</p></div><div><h3>Billing and insurance</h3><p>Advance payments, packages, department charges, and TPA claims tracked from pre-authorisation to settlement.</p></div><div><h3>Operation theatre</h3><p>Theatre schedule, surgical team, consumables used and procedure notes.</p></div><div><h3>Reports for management</h3><p>Occupancy, collections, outstanding amounts and department income, by day or by month.</p></div><div><h3>Access and privacy</h3><p>Each role sees only what it needs. The record shows who opened or changed it, and when.</p></div></div></div></section>
-<section class="band light ready"><div class="in"><div><h2>To start, keep these ready</h2><p>We can begin with one or two departments and add the rest once staff are comfortable.</p></div><ul><li>Ward and bed list, with daily charges</li><li>Doctors, departments, timings and consultation fees</li><li>Rate list for tests, procedures and packages</li><li>Insurance companies and TPAs you work with</li></ul></div></section>
-</div>
-
-<!-- ================= OTHER SERVICES ================= -->
-<div class="view" data-view="services" data-title="Other services, CureBolt" hidden>
-<style>
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}.tabs button{min-height:48px;padding:8px 22px;border:1px solid #93a9c6;background:none;border-radius:10px;font-weight:600}.tabs button:hover{border-color:#0b2756}.tabs button[aria-pressed=true]{background:#0b2756;border-color:#0b2756;color:#fff}
 .show{position:relative;margin-top:24px;padding:clamp(14px,4vw,56px);background:linear-gradient(150deg,#1c4a86,#0b2756 50%,#02908f);border-radius:20px;display:grid}
 .site{background:#fff;color:#171c26;box-shadow:0 40px 80px -20px rgba(4,16,40,.6);width:88%;border-radius:10px;overflow:hidden;font-size:14px}.chrome{background:#e6e8f1;padding:10px 16px;color:#50557a;font-size:13px}.site header{display:flex;justify-content:space-between;gap:16px;padding:16px 26px;font-weight:600;color:var(--a)}.site header span+span{font-weight:400;color:#50557a}
@@ -230,51 +111,14 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @media(max-width:860px){.svc a{grid-template-columns:minmax(0,1fr);padding:26px 0}.svc span{text-align:left}}
 .dark .phone{border-color:#4469a3}.appx{font-size:14px;line-height:1.35}.appx header{padding:16px 14px 14px;color:#fff;background:var(--a)}.appx header b{padding:0 0 2px;font-size:18px;color:#fff}.appx ul{padding:4px 14px}.appx li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid #e1e8ee}.appx li small{display:block;color:#50607a;font-size:13px}.appx li em{white-space:nowrap;font-style:normal;font-weight:600;color:var(--a);text-align:right}.appx .big{padding:18px 14px;background:var(--b);font-size:13px}.appx .big strong{display:block;font-size:44px;line-height:1.05;font-weight:600;letter-spacing:-.04em;color:var(--a)}.appx .cta{margin:14px;background:var(--a)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(40px,7vw,104px)}.two li{padding:16px 0;border-bottom:1px solid var(--line)}.two ul{margin-top:26px;border-top:2px solid var(--link)}.two p{margin-top:14px;color:var(--soft)}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band ph" style="padding-bottom:0"><div class="in"><h1>Other services: websites and apps</h1><div><p class="lead">Beyond store and hospital software, we plan, design and build websites and apps, then look after them so they do not go stale.</p><div class="acts"><a class="btn" href="#contact" data-need="Another service">Discuss your project</a></div></div></div></section>
-<section class="band svc" style="padding-bottom:0"><div class="in" id="svc"></div></section>
-<section class="band"><div class="in"><h2>Websites designed for the people who will use them</h2><p class="lead">A pharmacy, a hospital and a manufacturer need different things from a first page. Choose one to see the difference.</p><div class="tabs" id="tabs"></div><div class="show" id="show"></div><p class="note" style="margin-top:14px">Concept designs, not client work.</p></div></section>
-<section class="band dark webs"><div class="in"><div><h2>Apps for work that happens away from the desk</h2><p class="lead">Android and iPhone apps for customers, patients and staff. An app can stand alone or work with your website and software.</p><div class="acts"><a class="btn" href="#contact" data-need="A mobile app">Ask about an app</a></div><p class="note" style="margin-top:22px">App concepts, not client work.</p></div><div class="phones" id="apps" tabindex="0" aria-label="Three app concepts"></div></div></section>
-<section class="band light"><div class="in two"><div><h2>Development</h2><p>Everything needed to go from an idea to a live website or app.</p><ul><li>Page or screen plan, writing support and visual design</li><li>Websites for phone, tablet and desktop</li><li>Android and iPhone apps, with store listing</li><li>Enquiry forms, appointment booking and WhatsApp links</li><li>Online catalogue, prescription upload or payments</li><li>Search engine basics, page speed and accessibility</li><li>Domain, hosting, SSL and business email setup</li></ul></div><div><h2>Management</h2><p>Ongoing care, so you can leave it to us.</p><ul><li>Text, photo, price and offer updates</li><li>Backups, with restore when something breaks</li><li>Security updates and uptime checks</li><li>App updates for new Android and iPhone versions</li><li>Domain, hosting and SSL renewals tracked</li><li>A simple monthly report on visits and enquiries</li><li>New pages and features as you grow</li></ul></div></div></section>
-<section class="band ready"><div class="in"><div><h2>To start, keep these ready</h2><p>Missing something? We can help with the logo, photographs and writing too.</p></div><ul><li>Your logo and any brand colours</li><li>A short description of your services</li><li>Photographs of your place, team or products</li><li>Domain name details, if you already own one</li><li>For an app, who will use it and what they need to do</li></ul></div></section>
-</div>
-
-<!-- ================= COMPANY ================= -->
-<div class="view" data-view="company" data-title="Company, CureBolt" hidden>
-<style>.abt{position:relative;overflow:clip;isolation:isolate}.abt img{position:absolute;z-index:-1;right:max(-24px,calc(50vw - 720px));top:0;width:min(56vw,820px);height:auto}.abt h1{max-width:12ch}.abt p{margin-top:26px;max-width:46ch}@media(max-width:700px){.abt img{width:104vw;right:-2vw}.abt h1{padding-top:78vw}}</style>
-<section class="band abt"><img src="mark.webp" width="1680" height="1440" alt=""><div class="in"><h1>We make software for work that has to be exact</h1><p class="lead">A bill at a counter, a bed on a ward, an expiry date on a strip. Each takes a few seconds, and each causes trouble when it is wrong.</p><p class="lead">CureBolt builds software for medical stores and hospitals, and websites and apps for businesses of every kind. We keep the screens simple and the records exact, and we remain available after the work is delivered.</p></div></section>
-<section class="band light"><div class="in"><h2>What you can hold us to</h2><div class="feat"><div><h3>Your data belongs to you</h3><p>You can export your records in a standard format, and take them with you if you ever leave.</p></div><div><h3>Written scope and price</h3><p>You know what is included before you pay. Anything extra is agreed in writing first.</p></div><div><h3>Plain screens</h3><p>If a new staff member cannot follow a screen, we treat it as our problem to fix.</p></div><div><h3>Support from people who know your setup</h3><p>The team that installed your system is the team that answers your questions.</p></div></div></div></section>
-</div>
-
-<!-- ================= CONTACT ================= -->
-<div class="view" data-view="contact" data-title="Contact, CureBolt" hidden>
-<style>
+.abt{position:relative;overflow:clip;isolation:isolate}.abt img{position:absolute;z-index:-1;right:max(-24px,calc(50vw - 720px));top:0;width:min(56vw,820px);height:auto}.abt h1{max-width:12ch}.abt p{margin-top:26px;max-width:46ch}@media(max-width:700px){.abt img{width:104vw;right:-2vw}.abt h1{padding-top:78vw}}
 .reach{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px clamp(40px,7vw,104px)}.reach h1{font-size:clamp(38px,4.600vw,62px)}.reach dl{margin:40px 0 0}.reach dt{color:var(--soft);font-size:15px}.reach dd{margin:0 0 20px;font-size:22px;font-weight:600;letter-spacing:-.02em;overflow-wrap:anywhere}.reach .lead{margin-top:20px}
 form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-content:start}form label{display:grid;gap:7px;font-weight:600;align-content:start}form .w2{grid-column:1/-1}.card{border-radius:18px;padding:clamp(20px,3vw,36px);box-shadow:0 0 0 9px #0b2756}
 form input,form select,form textarea{width:100%;min-height:52px;padding:11px 14px;border:1px solid #8298b3;border-radius:8px;background:#fff;font-weight:400}form textarea{min-height:130px;resize:vertical}.err{color:var(--red);font-weight:400;font-size:15px}.card pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:16px 0;padding:16px;background:var(--tint);border-radius:8px}
 @media(max-width:820px){.reach{grid-template-columns:minmax(0,1fr)}.card{box-shadow:0 0 0 5px #0b2756}}@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band"><div class="in reach"><div><h1>Tell us what you need</h1><p class="lead">A few lines are enough. We will reply with questions or a time for a demo.</p><dl><dt>Email</dt><dd><a class="c-mail"></a></dd><dt>Phone</dt><dd><a class="c-tel"></a></dd><dt>WhatsApp</dt><dd><a class="c-wa" target="_blank" rel="noopener"></a></dd></dl></div>
-  <div class="card ui"><form id="form" novalidate>
-    <label for="f-name">Your name<input id="f-name" autocomplete="name"><span class="err" id="e-name"></span></label><label for="f-phone">Phone or email<input id="f-phone" autocomplete="tel"><span class="err" id="e-phone"></span></label>
-    <label for="f-org">Business or hospital name<input id="f-org" autocomplete="organization"></label>
-    <label for="f-need">I am interested in<select id="f-need"><option>Help me choose</option><option>Store software, Mini</option><option>Store software, Retail</option><option>Store software, Wholesale</option><option>Hospital software</option><option>A new website</option><option>Managing my existing website</option><option>A mobile app</option><option>Another service</option></select></label>
-    <label for="f-msg" class="w2">What would you like to do?<textarea id="f-msg" placeholder="For example: two stores in the same city, currently on other billing software"></textarea></label><div class="w2"><button class="btn">Prepare enquiry</button></div></form>
-    <div id="ok" hidden tabindex="-1"><h3>Your enquiry is ready to send</h3><pre id="msg"></pre><div class="acts" style="margin-top:0"><a class="btn" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn line" id="mail">Open in email</a><button class="btn line" id="copy">Copy text</button><button class="btn line" id="edit">Edit</button></div><p class="note" id="copied" role="status" style="margin-top:12px"></p></div></div>
-</div></section>
-</div>
-</main>
-
-<style>
 .end{background:linear-gradient(115deg,#0b2756 25%,#0a5a78 65%,#02a3a3)}.end .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px 48px}.end h2{max-width:17ch}.end .acts{margin:0}
 .foot{padding:72px max(5vw,20px) 32px;background:#fff}.logo.big img{height:76px;margin-left:-4px}.cols{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:36px}.cols p{margin-top:12px;color:var(--soft);max-width:32ch}.cols b{font-weight:600}.cols a:not(.logo){display:flex;align-items:center;min-height:42px;color:var(--soft);text-decoration:none;overflow-wrap:anywhere}.cols a:not(.logo):hover{color:var(--link)}.cols button{min-height:42px;padding:0;border:0;background:none;color:var(--soft);text-align:left}.cols button:hover{color:var(--link)}.foot .note{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);max-width:none}
 @media(max-width:940px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols>div:first-child{grid-column:1/-1}}
-</style>
-<section class="band dark end" id="end"><div class="in"><h2>See it with your own items, wards or pages</h2><div class="acts"><a class="btn" href="#contact">Book a demo</a></div></div></section>
-<footer class="foot"><div class="in"><div class="cols"><div><a class="logo big" href="#home"><img src="logo-full.svg" width="1308" height="310" alt="CureBolt. Manage, Sell, Grow."></a><p>Software for medical stores and hospitals. Websites, apps and more.</p><a class="c-mail" style="margin-top:12px"></a><a class="c-tel"></a></div>
-  <div><b>Store software</b><a href="#mini">Mini</a><a href="#retail">Retail</a><a href="#wholesale">Wholesale</a><a href="#medical-stores">Compare editions</a></div><div><b>Hospitals</b><a href="#hospitals">Hospital software</a></div><div><b>Other services</b><a href="#services">Websites</a><a href="#services">Apps</a></div><div><b>CureBolt</b><a href="#company">Company</a><a href="#contact">Contact</a><button id="mot" hidden>Pause animation</button></div></div><p class="note">© <span id="yr"></span> CureBolt. Marg, Busy, Tally and Excel are names of their respective owners.</p></div></footer>
-
-<style>
 .fab{position:fixed;z-index:12;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + var(--lift,0px));transition:bottom .3s ease-out}
 .fab>button{display:grid;place-items:center;width:62px;height:62px;border:3px solid #fff;border-radius:50%;background:#007c80;color:#fff;box-shadow:0 12px 30px -6px rgba(11,39,86,.55);transition:background .15s}.fab>button:hover,.fab.open>button{background:#0b2756}.fab>button svg{width:28px;height:28px;grid-area:1/1}
 .fab .x,.fab.open .c{display:none}.fab.open .x{display:block}
@@ -283,15 +127,6 @@ form input,form select,form textarea{width:100%;min-height:52px;padding:11px 14p
 .fab a svg{width:40px;height:40px;padding:10px;border-radius:50%;background:#dcf1f2;color:#007c80}.fab small{display:block;font-size:14px;font-weight:400;color:var(--soft);overflow-wrap:anywhere}
 .fx .fab{animation:fabin .5s cubic-bezier(.3,1.5,.5,1) 1.6s backwards}.fx .fab.open>div{animation:dropin .22s ease-out}@keyframes fabin{from{transform:scale(0)}}
 @media(max-width:700px){.foot{padding-bottom:calc(104px + var(--lift,0px))}.fab>button{width:58px;height:58px}}
-</style>
-<div class="fab" id="fab"><div id="fabp"><b>Contact CureBolt</b>
-  <a id="fab-tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.800a12 12 0 0 0 5.700 5.700L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>Call us<small></small></span></a>
-  <a id="fab-wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.800 13.500L3 21l4.700-1.200A9 9 0 1 0 12 3zM8.500 10h7M8.500 14h4"/></svg><span>WhatsApp<small>Start a chat</small></span></a>
-  <a id="fab-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Email us<small></small></span></a>
-  <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg><span>Send an enquiry<small>Fill in a short form</small></span></a></div>
-  <button id="fabb" aria-label="Contact CureBolt" aria-expanded="false" aria-controls="fabp"><svg class="c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 10.500h.01M12 10.500h.01M16 10.500h.01"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-
-<style>
 /* ---- phones and tablets ---- */
 .reach dd a{display:inline-flex;align-items:center;min-height:44px}.reach dd{margin-bottom:12px}
 @media(pointer:coarse){.qty button{width:44px}.nav a,.cols a:not(.logo),.cols button{min-height:46px}}
@@ -329,8 +164,6 @@ form input,form select,form textarea{width:100%;min-height:52px;padding:11px 14p
 .capw{--m:min(46vw,94vh);width:var(--m);right:2vw;top:50%;margin-top:calc(var(--m)*-.43)}
 .band{padding-block:52px}.fab{right:14px;bottom:calc(14px + var(--lift,0px))}.fab>div{bottom:66px;max-height:calc(100vh - 146px - var(--lift,0px));overflow:auto;overscroll-behavior:contain}.fab b{display:none}.fab a{min-height:50px;padding-block:5px}
 }
-</style>
-<style>
 /* ---- motion: every starting state sits under .fx, so without it the page is simply still and complete ---- */
 .wd{display:inline-block;overflow:hidden;vertical-align:top;padding:.02em .05em .16em;margin:-.02em -.05em -.16em}.wd>span{display:inline-block}
 .fx .wd>span{transform:translateY(118%);transition:transform 1s cubic-bezier(.16,.84,.24,1) calc(var(--i)*48ms)}.fx .on .wd>span{transform:none}
@@ -358,9 +191,9 @@ form input,form select,form textarea{width:100%;min-height:52px;padding:11px 14p
 .fx .abt img{transform:translateY(calc(var(--s,0)*110px)) rotate(calc(var(--s,0)*14deg))}
 .fx .drop.open>div{animation:dropin .22s ease-out}@keyframes dropin{from{opacity:0;transform:translateY(-8px)}}
 .fx details[open] p{animation:dropin .35s ease-out}
-</style>
-<script src="site.js"></script>
-<script src="lenis.min.js"></script>
-<script src="motion.js"></script>
-</body>
-</html>
+
+/* ---- moving between pages, breadcrumbs, not found ---- */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+#main:focus{outline:0}
+.name a{color:inherit;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+.lost{min-height:46vh}.lost .lead{margin-top:22px}

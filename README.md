@@ -1,34 +1,39 @@
 # CureBolt website
 
-Company website for CureBolt (Manage, Sell, Grow): medical store software in Mini, Retail and Wholesale editions, hospital software, and other services (websites and apps for now).
+The website at https://curebolt.store: medical store software in Mini, Retail and Wholesale editions, hospital management software, and other services (websites and apps for now).
 
-Plain HTML, CSS and JavaScript. There is nothing to install or build.
+## Folders
 
-## Run it on your computer
-
-```
-python3 -m http.server 8000
-```
-
-Then open http://localhost:8000. Use a local server like this one: the hero animation does not load if you double-click `index.html`.
-
-## Files
-
-| File | What it holds |
+| Place | What it holds |
 |---|---|
-| `index.html` | All pages and styles |
-| `site.js` | Contact details (first lines), edition features, other services, comparison table, demos |
-| `motion.js` | Hero animation, scrolling effects, pause button |
-| `logo.svg`, `logo-full.svg`, `icon.svg` | Official logo, logo with tagline, browser tab icon |
-| `mark.webp`, `frames/` | 3D logo: still image and the 90 animation frames |
-| `lenis.min.js` | Lenis 1.1.20 smooth scrolling (MIT License) |
+| `public/` | The finished website. This folder is what the host serves |
+| `public/site.js` | Contact details (first lines), edition features and questions, other services, comparison table, demos |
+| `public/motion.js`, `public/frames/`, `public/mark.webp` | Hero animation, scrolling effects, pause button |
+| `public/style.css` | All styles |
+| `src/pages/` | The text of each page |
+| `src/body.html` | Header, footer and contact button, shared by every page |
+| `build.mjs` | Address, search title and search description of each page, and the script that makes the pages |
 
-## Add a new service
+Do not edit the `.html` files in `public/`: they are made again on every build.
 
-Open `site.js`, find `SERVICES`, and add one line with the name, a short description and the matching option in the enquiry form. It then appears on the Other services page.
+## Change something
 
-## Before launch
+```
+npm install        (first time only)
+npm run build      (after every change)
+npm start          (then open http://localhost:8000)
+```
+
+Commit `public/` together with your change.
+
+- **A new service:** add one line to `SERVICES` in `public/site.js`.
+- **Search title or description:** edit `PAGES` in `build.mjs`, and set `UPDATED` to the day of the change.
+- **A new page:** add a file in `src/pages/` and one entry in `PAGES`. It is added to the sitemap by itself.
+
+## Good to know
 
 - The enquiry form prepares a WhatsApp message or an email for the visitor to send. It does not store enquiries.
 - The software screens are demos with sample data. Mark features that are not ready as "Coming soon".
 - Prices are not shown. Visitors see "Click for enquiry".
+- Do not add ratings or reviews to the page data unless they come from real customers. Search engines penalise invented ones.
+- Font: Hanken Grotesk (SIL Open Font License). Smooth scrolling: Lenis 1.1.20 (MIT License).

@@ -1,0 +1,37 @@
+<div class="view" data-view="home">
+<section class="hero"><div class="stage" id="stage"><div class="capw" id="capw"><img src="/mark.webp" width="1680" height="1440" alt="The CureBolt logo in 3D: a navy cloud around a teal medical cross that ends in a lightning bolt, with capsules floating around it"><canvas id="caps" aria-hidden="true"></canvas><canvas id="capc" aria-hidden="true"></canvas></div><div class="in" id="intro">
+  <h1>Software that runs medical stores and hospitals</h1>
+  <p class="lead">CureBolt makes billing and stock software for medical stores in three editions, Mini, Retail and Wholesale, and hospital management software on one patient record. We also build websites and apps.</p>
+  <div class="acts"><a class="btn" href="/contact/">Book a demo</a><a class="btn line" href="/medical-store-software/">Compare the editions</a></div></div></div>
+  <div class="in desk" id="desk"><div class="console" id="console"><div class="ui">
+    <div class="side" id="side"><b>Sample Medicos<small>Retail edition</small></b><button data-p="today">Today</button><button data-p="billing">Billing</button><button data-p="expiry">Expiry</button><button data-p="suppliers">Suppliers</button></div>
+    <div class="pane" data-pane="today"><h3>Today</h3><dl class="kpi"><div><dt>Sales</dt><dd id="k-sales"></dd></div><div><dt>Bills</dt><dd id="k-bills"></dd></div><div><dt>Average bill</dt><dd id="k-avg"></dd></div><div><dt>Credit to collect</dt><dd>₹23,150</dd></div></dl>
+      <div class="day"><div><h4>Sales by hour <span id="hourt"></span></h4><div class="hours" id="hours"></div><div class="ax"><span>9 am</span><span>1 pm</span><span>5 pm</span><span>9 pm</span></div></div><div><h4>Needs attention</h4><div class="todo" id="todo"></div></div></div></div>
+    <div class="pane" data-pane="billing" hidden><h3 id="billno"></h3><div class="panes"><div class="pick"><label for="find" class="note">Find a medicine</label><input id="find" type="search" autocomplete="off" placeholder="Type a name"><div id="items"></div></div>
+      <div class="bill"><ul id="lines"></ul><div class="rx" id="rx" hidden><span>Cefixime is a Schedule H1 medicine. Record who it is for.</span><label for="patient" class="note">Patient</label><input id="patient" autocomplete="off"><label for="doctor" class="note">Prescribing doctor</label><input id="doctor" autocomplete="off"></div><dl class="sum" id="sum"></dl><button class="btn" id="save">Save bill</button><p class="say" id="say" role="status"></p></div></div></div>
+    <div class="pane" data-pane="expiry" hidden><h3>Stock expiring in the next six months</h3><div class="exp"><div class="months" id="months"></div><div class="batch" id="batch" aria-live="polite"></div></div></div>
+    <div class="pane" data-pane="suppliers" hidden><h3>Supplier bills to pay</h3><ul class="sup" id="sup"></ul><p class="suptot" id="suptot" role="status"></p></div>
+  </div></div>
+  <p class="note under">This is a working preview. Open Billing and make a bill, or open Expiry and pick a month. All data shown is sample data.</p>
+</div></section>
+
+<section class="band light" style="margin-top:clamp(64px,8vw,120px)"><div class="in"><div class="edh"><h2>Three editions. Take the one that fits your business today.</h2><p class="lead">The item list, bills and records work the same way in each, so moving up later does not mean starting again.</p></div><div class="eds" data-eds></div></div></section>
+
+<section class="band move"><div class="in"><div><h2>Bring your old records with you</h2><p class="lead">Already on Marg, Busy, Tally or Excel? Send us an export. We match each column, show you what will move and what will not, and you check it before you switch.</p><div class="acts"><a class="btn" href="/contact/">Ask about moving</a></div></div>
+  <ul class="map" id="map"></ul></div></section>
+
+<section class="band dark share"><div class="in"><div><h2>For hospitals, the pharmacy is only the start</h2><p class="lead">The doctor writes a medicine once. It reaches the pharmacy counter, the stock goes down, and the amount is already on the patient's bill. Registration, beds, lab and discharge share the same record.</p><div class="acts"><a class="btn" href="/hospital-management-software/">See the hospital software</a></div></div>
+  <div class="slips" role="img" aria-label="Three bill copies: a prescription for two medicines, the pharmacy bill for them at 412 rupees, and the hospital bill including that 412 rupees"><div class="slip"><b>Prescription</b><div><span>Pantoprazole 40 mg</span></div><div><span>Amlodipine 5 mg</span></div></div><div class="slip"><b>Pharmacy bill</b><div><span>Pantoprazole 40 mg</span><span>₹310</span></div><div><span>Amlodipine 5 mg</span><span>₹102</span></div></div><div class="slip"><b>Hospital bill</b><div><span>Consultation</span><span>₹500</span></div><div><span>Pharmacy</span><span>₹412</span></div><div class="tot"><span>Total</span><span>₹912</span></div></div></div></div></section>
+
+<section class="band webs"><div class="in"><div><h2>Other services: websites and apps</h2><p class="lead">We design, build and manage websites and mobile apps for pharmacies, hospitals and other businesses. More services will follow.</p><div class="acts"><a class="btn" href="/services/">See other services</a></div><p class="note" style="margin-top:22px">Website concepts, not client work.</p></div><div class="phones" id="phones" tabindex="0" aria-label="Three website concepts"></div></div></section>
+
+<section class="band light"><div class="in"><h2>How a project runs</h2><ol class="steps"><li><h3>We learn your work</h3><p>We sit with the people at the counter, the ward or the front desk and note how the day really goes.</p></li><li><h3>You approve the scope</h3><p>You get a written list of what will be delivered, what it costs and when, before any work starts.</p></li><li><h3>We set up and train</h3><p>We load your data, configure the system and train your staff on their own screens.</p></li><li><h3>We stay with it</h3><p>After launch we handle fixes, updates and changes, so you always have someone to call.</p></li></ol></div></section>
+
+<section class="band faq"><div class="in"><h2>Questions store owners ask</h2><div>
+  <details open><summary>Which edition should I choose?</summary><p>Choose Mini for one store with one billing counter. Choose Retail when you have several counters, staff logins, customer credit or more than one branch. Choose Wholesale if you sell to other medical stores.</p></details>
+  <details><summary>Can I start with Mini and move up later?</summary><p>Yes, that is how the editions are designed. Your medicines, stock, parties and old bills stay in place, and the extra screens are switched on.</p></details>
+  <details><summary>Can you move my data from my present software?</summary><p>Most billing software can export items, parties and stock to Excel. Send us a sample export, and we will tell you what can be moved before you decide.</p></details>
+  <details><summary>Does it keep the Schedule H1 register?</summary><p>Yes. When a bill has a Schedule H1 medicine, the patient and prescribing doctor are asked for at the counter, and the register entry is made from that bill.</p></details>
+  <details><summary>What does it cost?</summary><p><a href="/contact/">Click for enquiry</a> and tell us the edition, the number of counters and the number of branches. We will reply with a written quotation.</p></details>
+</div></div></section>
+</div>

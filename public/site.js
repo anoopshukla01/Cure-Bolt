@@ -1,7 +1,10 @@
 /* ---- CureBolt's contact details: change them here and they change everywhere ---- */
 const EMAIL = 'cureboltsupport@gmail.com', PHONE = '+91 88400 46842';
 
-const $ = i => document.getElementById(i), all = s => [...document.querySelectorAll(s)];
+/* Every page has its own address and loads this one file. Parts that a page does not have are given an empty stand-in. */
+const PATH = {home: '/', 'medical-stores': '/medical-store-software/', mini: '/medical-store-software/mini/', retail: '/medical-store-software/retail/', wholesale: '/medical-store-software/wholesale/', hospitals: '/hospital-management-software/', services: '/services/', company: '/company/', contact: '/contact/'};
+const slug = t => t.toLowerCase().replace(/[^a-z]+/g, '-'), ask = need => PATH.contact + '#' + slug(need);
+const none = {}, $ = i => document.getElementById(i) || (none[i] ||= document.createElement('div')), all = s => [...document.querySelectorAll(s)];
 const r0 = n => '₹' + Math.round(n).toLocaleString('en-IN');
 const rs = n => '₹' + n.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const now = new Date();
@@ -21,24 +24,27 @@ $('fab-mail').href = 'mailto:' + EMAIL; $('fab-mail').querySelector('small').tex
    When it is there, the contact button moves up so that both can be used. */
 { let n = 0; const look = () => { const f = [...document.querySelectorAll('iframe')].some(x => x.offsetHeight > 0); if (f) document.documentElement.style.setProperty('--lift', '54px'); else if (++n < 24) setTimeout(look, 500); }; look(); }
 
-/* Everything a visitor changes lives here, so it survives a page update. */
+/* Everything a visitor changes in the demos. */
 let S = {pane: 'today', no: 1042, bill: {0: 2, 1: 1, 4: 3}, stock: null, hour: 9, exp: 0, paid: [], web: 'Pharmacy', bed: 'G6',
   notes: [18, 10, 10, 5, 100], branch: [42, 6, 23], party: 0, strips: 50};
 
 /* ============ EDITIONS: edit names, wording and features here ============ */
 const ED = {
   mini: {name: 'Mini', card: 'One counter, one store. Billing, stock and expiry without the extras.', need: 'Store software, Mini',
-    h: 'Everything one counter needs, and nothing it does not', p: 'For a new or neighbourhood medical store where the owner also does the billing. Start with your stock list and make your first bill the same day you are trained.',
+    h: 'Billing software for a one-counter medical store', p: 'Everything one counter needs, and nothing it does not. For a new or neighbourhood store where the owner also does the billing. Start with your stock list and make your first bill the same day you are trained.',
     f: 'What Mini gives you', feats: [['Quick billing', 'Search by name or salt, scan a barcode, sell a strip or loose tablets, then print the bill or share it on WhatsApp.'], ['Batch and expiry', 'Every item carries its batch and expiry date. The batch that expires first is offered first.'], ['Schedule H1 register', 'Patient and doctor are asked for at the counter, and the register entry is made from the bill.'], ['Day closing', 'Cash, UPI and card totals at the end of the day, matched with what is in the drawer.'], ['Simple purchases', 'Enter supplier bills with batch, MRP and GST, and see what is still to be paid.'], ['GST summary', 'Sales and purchase totals by tax rate and HSN code for your accountant.']],
-    nh: 'More counters or another branch?', np: 'Retail adds staff logins, customer credit, reorder lists and branch stock. Your records stay in place.', na: ['See Retail', '#retail']},
+    faq: [['Is Mini suitable for a new medical store?', 'Yes. You start with your stock list, and we train you on your own screen. You can make your first bill the same day.'], ['How does it help with medicines close to expiry?', 'Every item carries its batch number and expiry date. At the counter, the batch that expires first is offered first.'], ['Does Mini prepare GST figures?', 'It totals sales and purchases by tax rate and HSN code, ready for your accountant. Registers arranged for GSTR-1 and GSTR-3B come with Retail.'], ['Can I move up to Retail later?', 'Yes. Your medicines, stock and old bills stay in place, and the extra screens are switched on.']],
+    nh: 'More counters or another branch?', np: 'Retail adds staff logins, customer credit, reorder lists and branch stock. Your records stay in place.', na: ['See Retail', PATH.retail]},
   retail: {name: 'Retail', card: 'Several counters, staff logins, customer credit and branches working from one stock.', need: 'Store software, Retail',
-    h: 'For pharmacies with a queue at the counter', p: 'Several people bill at once, stock stays correct, and the owner sees every branch from one screen.',
+    h: 'Pharmacy software for a queue at the counter', p: 'For busy medical stores and pharmacy chains. Several people bill at once, stock stays correct, and the owner sees every branch from one screen.',
     f: 'Everything in Mini, and', feats: [['Many counters, many people', 'Separate logins for owner, pharmacist and billing staff. Edited and cancelled bills stay on record with a name and time.'], ['Branches', 'See sales and stock for every branch, move stock between them, and keep one item list for all.'], ['Reorder list', 'Low items are listed with their usual supplier and last purchase rate, ready to become an order.'], ['Customer credit and refills', 'Credit accounts, payment reminders, purchase history and monthly refill reminders.'], ['Supplier returns', 'Expiry and breakage returns, credit notes, schemes and free quantity, all kept in the supplier ledger.'], ['GST return data', 'Sales and purchase registers arranged for GSTR-1 and GSTR-3B, with HSN summary.']],
-    nh: 'Do you also sell to other stores?', np: 'Wholesale adds party rates, schemes, licence checks, dispatch and collections.', na: ['See Wholesale', '#wholesale']},
+    faq: [['Can several people bill at the same time?', 'Yes. Each counter bills from the same stock, and each person has a separate login. Edited and cancelled bills stay on record with a name and time.'], ['Can I run more than one branch?', 'Yes. You see sales and stock for every branch from one screen, move stock between branches, and keep one item list for all of them.'], ['Can I move from Marg, Busy, Tally or Excel?', 'Most billing software can export items, parties and stock to Excel. Send us a sample export, and we will tell you what can be moved before you decide.'], ['Does it keep the Schedule H1 register?', 'Yes. When a bill has a Schedule H1 medicine, the patient and prescribing doctor are asked for at the counter, and the register entry is made from that bill.']],
+    nh: 'Do you also sell to other stores?', np: 'Wholesale adds party rates, schemes, licence checks, dispatch and collections.', na: ['See Wholesale', PATH.wholesale]},
   wholesale: {name: 'Wholesale', card: 'Party rates, schemes, licence checks, dispatch and collections for distributors and stockists.', need: 'Store software, Wholesale',
-    h: 'From the order to the last payment collected', p: 'For distributors and stockists who sell to medical stores and hospitals, with many parties, large bills and long credit.',
+    h: 'Pharma wholesale software, from order to payment', p: 'For distributors and stockists who sell to medical stores and hospitals, with many parties, large bills and long credit.',
     f: 'Everything in Retail, and', feats: [['Party rates and schemes', 'PTR, PTS and special rates by party. Schemes such as 10+1 are worked out as you enter the quantity.'], ['Licence check', 'Each party has a drug licence number and expiry date. Billing stops when the licence has expired.'], ['Orders from the field', 'Sales staff send orders from their phone, and the office turns them into bills.'], ['Godown and dispatch', 'Stock by godown and rack, pick lists, route-wise dispatch and delivery status.'], ['Credit and collections', 'Credit limit and days for each party, outstanding by age, and collection lists by route.'], ['E-invoice, e-way bill and recall', 'Data prepared for e-invoices and e-way bills. For a batch recall, find every party that received it.']],
-    nh: 'Not sure which edition fits?', np: 'See every feature of Mini, Retail and Wholesale side by side.', na: ['Compare the editions', '#medical-stores']}
+    faq: [['Does it work out schemes such as 10+1?', 'Yes. Enter the quantity ordered, and the free strips, the rate for that party and the amount with GST are worked out for you.'], ['What happens when a party\u2019s drug licence expires?', 'Each party has a drug licence number and expiry date. Billing to that party stops until the renewed licence is entered.'], ['Can I trace a batch that has been recalled?', 'Yes. Search the batch number to see every party that received it.'], ['Can my sales staff send orders from the field?', 'Yes. They send orders from their phone, and the office turns them into bills.']],
+    nh: 'Not sure which edition fits?', np: 'See every feature of Mini, Retail and Wholesale side by side.', na: ['Compare the editions', PATH['medical-stores']]}
 };
 /* ============ OTHER SERVICES: add a line here when CureBolt starts offering something new ============
    [name, what it is, option chosen in the enquiry form] */
@@ -79,31 +85,20 @@ const SC = [
     [[14, 0], [150, 1], [286, 0]].forEach(([x, o], c) => { for (let r = 0; r < 4; r++) { const b = 98 + r * 76; [0, 1].forEach(j => { if ((r * 3 + c * 5 + j * 7) % 6 === 4) return; const h = 40 + ((r * 7 + c * 11 + j * 5) % 3) * 8, col = ['#bfeceb', '#8fdcda', '#e6f7f6'][(r + c + j) % 3]; s += `<g class="it" style="--i:${r * 7 + c * 5 + j * 3}"><rect x="${x + 5 + j * 47}" y="${b - h}" width="42" height="${h}" fill="${col}"/><rect x="${x + 36 + j * 47}" y="${b - h}" width="11" height="${h}" fill="#0b2756" opacity=".14"/><rect x="${x + 22 + j * 47}" y="${b - h}" width="7" height="${h * .42}" fill="#fff" opacity=".8"/></g>`; }); s += `<rect x="${x - 4}" y="${b}" width="108" height="6" fill="#7fcfd1"/>`; } s += `<rect x="${x - 6}" y="30" width="6" height="326" fill="#4f86bd"/><rect x="${x + 102}" y="30" width="6" height="326" fill="#4f86bd"/>`; });
     return s + '<rect y="354" width="400" height="36" fill="#081d42"/><g class="lift"><rect x="196" y="246" width="12" height="112" fill="#fff"/><path d="M196 352h-92v8h92z" fill="#fff"/><rect x="108" y="296" width="40" height="55" fill="#bfeceb"/><rect x="150" y="296" width="40" height="55" fill="#8fdcda"/><rect x="128" y="246" width="44" height="49" fill="#e6f7f6"/><rect x="208" y="292" width="70" height="56" rx="8" fill="#02b0af"/><path d="M214 292l8-52h40l12 52z" fill="none" stroke="#fff" stroke-width="7"/><circle cx="222" cy="352" r="13" fill="#0b2756" stroke="#fff" stroke-width="4"/><circle cx="264" cy="352" r="13" fill="#0b2756" stroke="#fff" stroke-width="4"/></g></svg>'; })()
 ];
-all('[data-eds]').forEach(e => e.innerHTML = Object.keys(ED).map((k, i) => `<a class="ed" style="--i:${i};--k:${i}" href="#${k}">${SC[i]}<div><h3>${ED[k].name}</h3><p>${ED[k].card}</p><span>See ${ED[k].name}</span></div></a>`).join(''));
-$('cmp').innerHTML = '<thead><tr><th scope="col"><span style="position:absolute;clip-path:inset(50%)">Feature</span></th>' + Object.keys(ED).map(k => `<th scope="col"><a href="#${k}">${ED[k].name}</a></th>`).join('') + '</tr></thead>' + Object.entries(CMP).map(([g, rows]) => `<tbody><tr class="g"><th colspan="4" scope="rowgroup">${g}</th></tr>${rows.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(c => `<td>${c === 1 ? tick : c === 0 ? '<span class="no" role="img" aria-label="Not included">–</span>' : c}</td>`).join('')}</tr>`).join('')}</tbody>`).join('') + `<tbody><tr class="g"><th colspan="4" scope="rowgroup">Pricing</th></tr><tr><td>Price</td>${Object.keys(ED).map(k => `<td><a href="#contact" data-need="${ED[k].need}" aria-label="${ED[k].name} price: click for enquiry">Click for enquiry</a></td>`).join('')}</tr></tbody>`;
+all('[data-eds]').forEach(e => e.innerHTML = Object.keys(ED).map((k, i) => `<a class="ed" style="--i:${i};--k:${i}" href="${PATH[k]}">${SC[i]}<div><h3>${ED[k].name}</h3><p>${ED[k].card}</p><span>See ${ED[k].name}</span></div></a>`).join(''));
+$('cmp').innerHTML = '<thead><tr><th scope="col"><span style="position:absolute;clip-path:inset(50%)">Feature</span></th>' + Object.keys(ED).map(k => `<th scope="col"><a href="${PATH[k]}">${ED[k].name}</a></th>`).join('') + '</tr></thead>' + Object.entries(CMP).map(([g, rows]) => `<tbody><tr class="g"><th colspan="4" scope="rowgroup">${g}</th></tr>${rows.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(c => `<td>${c === 1 ? tick : c === 0 ? '<span class="no" role="img" aria-label="Not included">–</span>' : c}</td>`).join('')}</tr>`).join('')}</tbody>`).join('') + `<tbody><tr class="g"><th colspan="4" scope="rowgroup">Pricing</th></tr><tr><td>Price</td>${Object.keys(ED).map(k => `<td><a href="${ask(ED[k].need)}" aria-label="${ED[k].name} price: click for enquiry">Click for enquiry</a></td>`).join('')}</tr></tbody>`;
 
-$('svc').innerHTML = SERVICES.map(([n, t, need]) => `<a href="#contact" data-need="${need}"><h3>${n}</h3><p>${t}</p><span>Click for enquiry</span></a>`).join('') + '<p class="more lead">More services will be added over time. If you need something that is not listed here, <a href="#contact" data-need="Another service" style="display:inline;padding:0;border:0;color:var(--link);text-decoration:underline">ask us</a>.</p>';
+$('svc').innerHTML = SERVICES.map(([n, t, need]) => `<a href="${ask(need)}"><h3>${n}</h3><p>${t}</p><span>Click for enquiry</span></a>`).join('') + `<p class="more lead">More services will be added over time. If you need something that is not listed here, <a href="${ask('Another service')}" style="display:inline;padding:0;border:0;color:var(--link);text-decoration:underline">ask us</a>.</p>`;
 
-/* ---- pages ---- */
-const views = all('.view'), topbar = document.querySelector('.top');
+/* ---- menus ---- */
+const topbar = document.querySelector('.top'), ED_HERE = document.body.dataset.edition;
 function closeMenus() { topbar.classList.remove('open'); $('menu').setAttribute('aria-expanded', 'false'); $('drop').classList.remove('open'); $('dropb').setAttribute('aria-expanded', 'false'); fab(false); }
 function fab(open) { $('fab').classList.toggle('open', open); $('fabb').setAttribute('aria-expanded', open); $('fabb').setAttribute('aria-label', open ? 'Close contact options' : 'Contact CureBolt'); }
-function route(first) {
-  const h = location.hash.slice(1).replace(/^websites$/, 'services'), ed = ED[h] ? h : '', v = views.find(x => x.dataset.view === (ed ? 'edition' : h)) || views[0];
-  views.forEach(x => x.hidden = x !== v);
-  if (ed) edition(ed);
-  document.title = ed ? `${ED[ed].name} edition, CureBolt` : v.dataset.title || 'CureBolt';
-  all('#nav a').forEach(a => a.getAttribute('href') === '#' + h && h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  $('end').hidden = $('fab').hidden = v.dataset.view === 'contact';
-  closeMenus();
-  if (first !== true) { window.cbLenis?.scrollTo(0, {immediate: true, force: true}); scrollTo(0, 0); }
-  document.dispatchEvent(new CustomEvent('cb:view', {detail: {view: v, first: first === true}}));
-}
-addEventListener('hashchange', route);
+addEventListener('pagehide', closeMenus);
 $('menu').onclick = () => $('menu').setAttribute('aria-expanded', topbar.classList.toggle('open'));
 $('dropb').onclick = () => $('dropb').setAttribute('aria-expanded', $('drop').classList.toggle('open'));
 $('fabb').onclick = () => fab(!$('fab').classList.contains('open'));
-document.addEventListener('click', e => { if (!$('fab').contains(e.target)) fab(false); if (!$('drop').contains(e.target)) { $('drop').classList.remove('open'); $('dropb').setAttribute('aria-expanded', 'false'); } const n = e.target.closest('[data-need]'); if (n) $('f-need').value = n.dataset.need; });
+document.addEventListener('click', e => { if (!$('fab').contains(e.target)) fab(false); if (!$('drop').contains(e.target)) { $('drop').classList.remove('open'); $('dropb').setAttribute('aria-expanded', 'false'); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
 
 /* ---- console: today ---- */
@@ -194,7 +189,7 @@ $('ed-demo').onclick = e => {
 };
 function edition(k) {
   cur = k; const x = ED[k];
-  $('ed-name').textContent = 'CureBolt ' + x.name; $('ed-h').textContent = x.h; $('ed-p').textContent = x.p; $('ed-cta').dataset.need = $('ed-price').dataset.need = x.need;
+  $('ed-name').textContent = x.name; $('ed-faq').innerHTML = x.faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('') + `<details><summary>What does ${x.name} cost?</summary><p><a href="${ask(x.need)}">Click for enquiry</a> and tell us how your business is set up. We will reply with a written quotation.</p></details>`; $('ed-h').textContent = x.h; $('ed-p').textContent = x.p; $('ed-cta').href = $('ed-price').href = ask(x.need);
   $('ed-f').textContent = x.f; $('ed-feat').innerHTML = x.feats.map(f => `<div><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
   $('ed-nh').textContent = x.nh; $('ed-np').textContent = x.np; $('ed-na').textContent = x.na[0]; $('ed-na').href = x.na[1];
   demo();
@@ -258,11 +253,10 @@ $('form').onsubmit = e => {
 $('edit').onclick = () => { $('ok').hidden = true; $('form').hidden = false; $('f-name').focus(); };
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('msg').textContent); $('copied').textContent = 'Copied. Send it to ' + EMAIL + '.'; } catch { $('copied').textContent = 'Copying was blocked. Select the text above and copy it.'; } };
 
-/* ---- start, putting back what a visitor had typed if the page was updated while open ---- */
-const F = ['f-name', 'f-phone', 'f-org', 'f-need', 'f-msg', 'patient', 'doctor'];
-function start(d) {
-  if (d && d.S) { S = {...S, ...d.S}; F.forEach((f, i) => { if (d.f && d.f[i]) $(f).value = d.f[i]; }); }
-  items(); bill(); months(S.exp); suppliers(); beds(S.bed); site(S.web); pane(S.pane); route(true);
-}
-window.claude?.hot?.snapshot?.(() => ({S, f: F.map(f => $(f).value)}));
-if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+/* ---- start ---- */
+if (document.getElementById('console')) { items(); bill(); months(S.exp); suppliers(); pane(S.pane); }
+if (document.getElementById('tabs')) site(S.web);
+if (document.getElementById('wards')) beds(S.bed);
+if (ED_HERE) edition(ED_HERE);
+/* a link such as /contact/#store-software-retail opens the form with that choice made */
+{ const pick = () => { const o = [...document.querySelectorAll('#f-need option')].find(o => slug(o.textContent) === location.hash.slice(1)); if (o) $('f-need').value = o.textContent; }; pick(); addEventListener('hashchange', pick); }

@@ -1,7 +1,7 @@
 /* Motion for the whole site. Nothing here is needed to read or use a page: without the .fx class everything is simply still. */
 window.cbMotion = true;
 {
-const root = document.documentElement, byId = i => document.getElementById(i), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const spare = {}, root = document.documentElement, byId = i => document.getElementById(i) || (spare[i] ||= document.createElement('canvas')), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const can = matchMedia('(prefers-reduced-motion:no-preference)').matches && 'IntersectionObserver' in window;
 let on = root.classList.contains('fx'), lenis = null, view = null, dirty = true;
 
@@ -45,7 +45,7 @@ cv.width = W; cv.height = H;
 async function load() {
   if (started) return; started = true;
   let next = 0; const failed = () => capw.classList.add('fail');
-  const worker = async () => { while (next < IDX.length) { const i = IDX[next++]; try { const r = await fetch(`frames/${String(i).padStart(2, '0')}.webp`); if (!r.ok) throw 0; blobs[i] = await r.blob(); got++; } catch { if (i < REST) failed(); } } };
+  const worker = async () => { while (next < IDX.length) { const i = IDX[next++]; try { const r = await fetch(`/frames/${String(i).padStart(2, '0')}.webp`); if (!r.ok) throw 0; blobs[i] = await r.blob(); got++; } catch { if (i < REST) failed(); } } };
   setTimeout(() => { if (drawn < 0) failed(); }, 6000);
   await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
 }
@@ -90,7 +90,7 @@ function linked(y) {
   view.querySelectorAll('.light').forEach(e => { const r = e.getBoundingClientRect(); if (near(r)) set(e, 'q', 1 - enter(r, 1, .3)); });
   view.querySelectorAll('.slips,.show').forEach(e => { const r = e.getBoundingClientRect(); if (near(r)) { const p = enter(r, .98, .32); set(e, 'p', 1 - Math.pow(1 - p, 2)); } });
   view.querySelectorAll('.phones').forEach(e => { const r = e.getBoundingClientRect(); if (near(r)) set(e, 'c', clamp((vh - r.top) / (vh + r.height))); });
-  if (!end.hidden) { const r = end.getBoundingClientRect(); if (near(r)) set(end, 'c', clamp((vh - r.top) / (vh * .9))); }
+  if (end.isConnected) { const r = end.getBoundingClientRect(); if (near(r)) set(end, 'c', clamp((vh - r.top) / (vh * .9))); }
   view.querySelectorAll('.abt').forEach(e => set(e, 's', clamp(y / 900)));
 }
 function hero(t, dt, y) {
@@ -121,14 +121,12 @@ function frame(t) {
 }
 
 /* ---- pages, and the pause button in the footer ---- */
-function show(v, first) {
-  view = v; dirty = true; lastY = -1; scan(v); scan(end); measure();
+function show(v) {
+  view = v; dirty = true; lastY = -1; scan(v); if (end.isConnected) scan(end); measure();
   if (v.dataset.view === 'home') load();
-  if (!first) v.animate([{opacity: 0}, {opacity: 1}], {duration: 420, easing: 'ease-out'});
 }
-document.addEventListener('cb:view', e => { if (on) show(e.detail.view, e.detail.first); });
 const btn = byId('mot'); btn.hidden = !can;
-function go() { on = true; root.classList.add('fx'); capw.classList.remove('fail'); smooth(true); btn.textContent = 'Pause animation'; show(document.querySelector('.view:not([hidden])'), true); last = 0; requestAnimationFrame(frame); }
+function go() { on = true; root.classList.add('fx'); capw.classList.remove('fail'); smooth(true); btn.textContent = 'Pause animation'; show(document.querySelector('.view')); last = 0; requestAnimationFrame(frame); }
 function halt() {
   on = false; root.classList.remove('fx'); smooth(false); btn.textContent = 'Play animation';
   [capw, intro].forEach(e => { e.style.transform = e.style.opacity = ''; }); byId('k-sales').textContent = r0(sales); byId('k-bills').textContent = bills;

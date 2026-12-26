@@ -1,5 +1,12 @@
 [build]
-  publish = "."
+  publish = "public"
+
+# one address for the site: visitors and search engines who find the netlify.app address go to the real one
+[[redirects]]
+  from = "https://curebolt.netlify.app/*"
+  to = "https://curebolt.store/:splat"
+  status = 301
+  force = true
 
 [[headers]]
   for = "/*"
@@ -12,3 +19,8 @@
   for = "/frames/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/hanken-grotesk.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -1,4 +1,7 @@
 {
+  "outputDirectory": "public",
+  "buildCommand": "",
+  "trailingSlash": true,
   "headers": [
     {
       "source": "/frames/(.*)",
