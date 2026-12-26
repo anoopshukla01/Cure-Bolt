@@ -1,7 +1,7 @@
 /* ---- CureBolt's contact details: change them here and they change everywhere ---- */
 const EMAIL = 'cureboltsupport@gmail.com', PHONE = '+91 88400 46842';
 /* The address of the script that receives enquiries (server/enquiry.gs, see README). Empty means visitors are offered WhatsApp and email instead. */
-const ENQUIRY = '';
+const ENQUIRY = 'https://script.google.com/macros/s/AKfycbwwPfuLfJ_St1Ha0Gd6TeJtG-J_j1ICIngLkVpkT3v1-M8JfvjrYVOQjkhWe8au1zxJjA/exec';
 
 /* Every page has its own address and loads this one file. Parts that a page does not have are given an empty stand-in. */
 const PATH = {home: '/', 'medical-stores': '/medical-store-software/', mini: '/medical-store-software/mini/', retail: '/medical-store-software/retail/', wholesale: '/medical-store-software/wholesale/', hospitals: '/hospital-management-software/', services: '/services/', company: '/company/', contact: '/contact/'};
