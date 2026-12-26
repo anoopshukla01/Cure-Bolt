@@ -14,7 +14,9 @@ The website at https://curebolt.store: medical store software in Mini, Retail an
 | `src/body.html` | Header, footer and contact button, shared by every page |
 | `build.mjs` | Address, search title and search description of each page, and the script that makes the pages |
 
-Do not edit the `.html` files in `public/`: they are made again on every build.
+Keep `public/googlec1c7028a5e5c36e7.html`: it proves to Google Search Console that the site is yours.
+
+Do not edit the other `.html` files in `public/`: they are made again on every build.
 
 ## Change something
 
