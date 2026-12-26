@@ -17,6 +17,10 @@ $('fab-wa').href = wa(HELLO); all('.c-wa').forEach(a => { a.textContent = PHONE;
 $('fab-tel').href = 'tel:' + PHONE.replace(/\s/g, ''); $('fab-tel').querySelector('small').textContent = PHONE;
 $('fab-mail').href = 'mailto:' + EMAIL; $('fab-mail').querySelector('small').textContent = EMAIL;
 
+/* The host's free plan shows its own badge in the bottom right corner (an iframe; this site has none of its own).
+   When it is there, the contact button moves up so that both can be used. */
+{ let n = 0; const look = () => { const f = [...document.querySelectorAll('iframe')].some(x => x.offsetHeight > 0); if (f) document.documentElement.style.setProperty('--lift', '54px'); else if (++n < 24) setTimeout(look, 500); }; look(); }
+
 /* Everything a visitor changes lives here, so it survives a page update. */
 let S = {pane: 'today', no: 1042, bill: {0: 2, 1: 1, 4: 3}, stock: null, hour: 9, exp: 0, paid: [], web: 'Pharmacy', bed: 'G6',
   notes: [18, 10, 10, 5, 100], branch: [42, 6, 23], party: 0, strips: 50};

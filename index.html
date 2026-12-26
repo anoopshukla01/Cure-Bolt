@@ -275,14 +275,14 @@ form input,form select,form textarea{width:100%;min-height:52px;padding:11px 14p
   <div><b>Store software</b><a href="#mini">Mini</a><a href="#retail">Retail</a><a href="#wholesale">Wholesale</a><a href="#medical-stores">Compare editions</a></div><div><b>Hospitals</b><a href="#hospitals">Hospital software</a></div><div><b>Other services</b><a href="#services">Websites</a><a href="#services">Apps</a></div><div><b>CureBolt</b><a href="#company">Company</a><a href="#contact">Contact</a><button id="mot" hidden>Pause animation</button></div></div><p class="note">© <span id="yr"></span> CureBolt. Marg, Busy, Tally and Excel are names of their respective owners.</p></div></footer>
 
 <style>
-.fab{position:fixed;z-index:12;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px))}
+.fab{position:fixed;z-index:12;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + var(--lift,0px));transition:bottom .3s ease-out}
 .fab>button{display:grid;place-items:center;width:62px;height:62px;border:3px solid #fff;border-radius:50%;background:#007c80;color:#fff;box-shadow:0 12px 30px -6px rgba(11,39,86,.55);transition:background .15s}.fab>button:hover,.fab.open>button{background:#0b2756}.fab>button svg{width:28px;height:28px;grid-area:1/1}
 .fab .x,.fab.open .c{display:none}.fab.open .x{display:block}
 .fab>div{display:none;position:absolute;right:0;bottom:76px;width:min(310px,calc(100vw - 40px));padding:10px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 26px 60px -12px rgba(11,39,86,.45)}.fab.open>div{display:block}
 .fab b{display:block;padding:10px 12px 8px;font-weight:600;font-size:18px}.fab a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 12px;align-items:center;min-height:60px;padding:8px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;line-height:1.3}.fab a:hover{background:#eef7f8}
 .fab a svg{width:40px;height:40px;padding:10px;border-radius:50%;background:#dcf1f2;color:#007c80}.fab small{display:block;font-size:14px;font-weight:400;color:var(--soft);overflow-wrap:anywhere}
 .fx .fab{animation:fabin .5s cubic-bezier(.3,1.5,.5,1) 1.6s backwards}.fx .fab.open>div{animation:dropin .22s ease-out}@keyframes fabin{from{transform:scale(0)}}
-@media(max-width:700px){.foot{padding-bottom:104px}.fab>button{width:58px;height:58px}}
+@media(max-width:700px){.foot{padding-bottom:calc(104px + var(--lift,0px))}.fab>button{width:58px;height:58px}}
 </style>
 <div class="fab" id="fab"><div id="fabp"><b>Contact CureBolt</b>
   <a id="fab-tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.800a12 12 0 0 0 5.700 5.700L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>Call us<small></small></span></a>
@@ -313,7 +313,7 @@ form input,form select,form textarea{width:100%;min-height:52px;padding:11px 14p
 .hero{--m:min(100vw,48vh)}.capw{width:var(--m);right:calc(50% - var(--m)/2);top:0}.hero h1{padding-top:calc(var(--m)*.82)}
 .band{padding-block:60px}.ph{padding-block:44px 60px}
 .hero .lead{margin-top:16px}.hero .acts{margin-top:24px}
-.fab{right:16px;bottom:16px}.fab>button{width:56px;height:56px}.fab>div{bottom:68px}
+.fab{right:16px;bottom:calc(16px + var(--lift,0px))}.fab>button{width:56px;height:56px}.fab>div{bottom:68px}
 }
 @media(max-width:640px){.ed:nth-child(n) svg.sc{height:auto;aspect-ratio:400/235}}
 @media(max-width:480px){.acts>.btn{width:100%}.next .acts,.end .acts{width:100%}.card .btn{width:100%}.price{text-align:center}
@@ -327,7 +327,7 @@ form input,form select,form textarea{width:100%;min-height:52px;padding:11px 14p
 .top>.in{min-height:58px}.logo img{height:38px}.menu,.nav a.btn{min-height:42px}html{scroll-padding-top:66px}
 .stage{display:flex;min-height:0;padding-block:22px 26px}.hero h1{padding-top:0;font-size:clamp(28px,4.300vw,38px);max-width:46vw}.hero .lead{font-size:16px;line-height:1.45;margin-top:12px;max-width:46vw}.hero .acts{margin-top:16px;max-width:50vw;gap:8px}.hero .btn{min-height:44px;padding:8px 16px;font-size:15px}
 .capw{--m:min(46vw,94vh);width:var(--m);right:2vw;top:50%;margin-top:calc(var(--m)*-.43)}
-.band{padding-block:52px}.fab{right:14px;bottom:14px}.fab>div{bottom:66px;max-height:calc(100vh - 146px);overflow:auto;overscroll-behavior:contain}.fab b{display:none}.fab a{min-height:50px;padding-block:5px}
+.band{padding-block:52px}.fab{right:14px;bottom:calc(14px + var(--lift,0px))}.fab>div{bottom:66px;max-height:calc(100vh - 146px - var(--lift,0px));overflow:auto;overscroll-behavior:contain}.fab b{display:none}.fab a{min-height:50px;padding-block:5px}
 }
 </style>
 <style>
