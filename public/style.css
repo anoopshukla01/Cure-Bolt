@@ -129,7 +129,7 @@ form input,form select,form textarea{width:100%;min-height:52px;padding:11px 14p
 @media(max-width:700px){.foot{padding-bottom:calc(104px + var(--lift,0px))}.fab>button{width:58px;height:58px}}
 /* ---- phones and tablets ---- */
 .reach dd a{display:inline-flex;align-items:center;min-height:44px}.reach dd{margin-bottom:12px}
-@media(pointer:coarse){.qty button{width:44px}.nav a,.cols a:not(.logo),.cols button{min-height:46px}}
+@media(pointer:coarse){.qty button{width:44px}.cmp thead th{padding-block:2px}.cmp thead a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}.nav a,.cols a:not(.logo),.cols button{min-height:46px}}
 /* large tablets on their side: keep the words clear of the picture */
 @media(min-width:701px) and (max-width:1180px){.hero h1,.hero .lead{max-width:40vw}.hero .acts{max-width:46vw}}
 /* tablets */
