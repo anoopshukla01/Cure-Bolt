@@ -135,3 +135,17 @@ function halt() {
 btn.onclick = () => { const y = scrollY; on ? halt() : go(); try { localStorage.setItem('cb-motion', on ? 'on' : 'off'); } catch {} scrollTo(0, y); };
 if (on && can) go(); else { on = false; root.classList.remove('fx'); btn.textContent = 'Play animation'; }
 }
+
+/* ---- the logo stays readable when a browser or extension turns the white page dark: the navy part becomes white ---- */
+{
+const logos = [...document.querySelectorAll('.logo img')].map(img => [img, img.getAttribute('src')]), page = document.querySelector('.foot');
+const suit = () => {
+  const c = (getComputedStyle(page).backgroundColor.match(/[\d.]+/g) || []).map(Number), dark = c.length > 2 && c[3] !== 0 && .3 * c[0] + .59 * c[1] + .11 * c[2] < 110;
+  for (const [img, src] of logos) { const want = dark ? src.replace('.svg', '-light.svg') : src; if (img.getAttribute('src') !== want) img.setAttribute('src', want); }
+};
+if (page) {
+  let wait; const soon = () => { clearTimeout(wait); wait = setTimeout(suit, 60); };
+  suit(); addEventListener('load', soon);
+  const watch = new MutationObserver(soon); watch.observe(document.documentElement, {attributes: true}); watch.observe(document.head, {childList: true});
+}
+}
