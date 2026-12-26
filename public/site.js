@@ -1,5 +1,7 @@
 /* ---- CureBolt's contact details: change them here and they change everywhere ---- */
 const EMAIL = 'cureboltsupport@gmail.com', PHONE = '+91 88400 46842';
+/* The address of the script that receives enquiries (server/enquiry.gs, see README). Empty means visitors are offered WhatsApp and email instead. */
+const ENQUIRY = '';
 
 /* Every page has its own address and loads this one file. Parts that a page does not have are given an empty stand-in. */
 const PATH = {home: '/', 'medical-stores': '/medical-store-software/', mini: '/medical-store-software/mini/', retail: '/medical-store-software/retail/', wholesale: '/medical-store-software/wholesale/', hospitals: '/hospital-management-software/', services: '/services/', company: '/company/', contact: '/contact/'};
@@ -240,18 +242,30 @@ function site(k) {
 }
 $('tabs').onclick = e => { const k = e.target.dataset.t; if (k) { site(k); refocus(`[data-t="${k}"]`); } };
 
-/* ---- enquiry ---- */
-$('form').onsubmit = e => {
-  e.preventDefault(); const v = i => $('f-' + i).value.trim();
-  $('e-name').textContent = v('name') ? '' : 'Enter your name.'; $('e-phone').textContent = v('phone') ? '' : 'Enter a phone number or email so we can reply.';
-  if (!v('name') || !v('phone')) { $(v('name') ? 'f-phone' : 'f-name').focus(); return; }
-  const t = `Name: ${v('name')}\nPhone or email: ${v('phone')}\n${v('org') ? `Business: ${v('org')}\n` : ''}Interested in: ${v('need')}${v('msg') ? `\n\n${v('msg')}` : ''}`;
-  $('msg').textContent = t; $('wa').href = wa('Hello CureBolt, here is my enquiry.\n\n' + t); $('mail').href = `mailto:${EMAIL}?subject=${encodeURIComponent('Enquiry: ' + v('need'))}&body=${encodeURIComponent(t)}`;
-  $('copied').textContent = 'It is sent only when you press send in WhatsApp or your email app. You can also copy the text and send it to ' + EMAIL + '.';
-  $('form').hidden = true; $('ok').hidden = false; $('ok').focus();
+/* ---- enquiry: one press sends it to CureBolt's email and WhatsApp ---- */
+let ticket = '';
+const newTicket = () => ticket = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+$('form').onsubmit = async e => {
+  e.preventDefault(); if ($('send').disabled) return;
+  const v = i => $('f-' + i).value.trim(), c = v('phone'), reach = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c) || (/^[\d\s+().-]+$/.test(c) && /^\d{10,15}$/.test(c.replace(/\D/g, '')));
+  $('e-name').textContent = v('name') ? '' : 'Enter your name.'; $('e-phone').textContent = reach ? '' : c ? 'Check this. Enter a 10-digit mobile number or an email address.' : 'Enter a phone number or email so we can reply.';
+  ['name', 'phone'].forEach(i => $('f-' + i).setAttribute('aria-invalid', !!$('e-' + i).textContent));
+  if (!v('name') || !reach) { $(v('name') ? 'f-phone' : 'f-name').focus(); return; }
+  $('fail').hidden = true; $('send').disabled = true; $('send').textContent = 'Sending…';
+  let sent = false; const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 30000);
+  if (ENQUIRY) try { // plain text, because the script cannot answer the extra check that browsers make for JSON
+    const r = await fetch(ENQUIRY, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, signal: stop.signal, body: JSON.stringify({id: ticket || newTicket(), name: v('name'), contact: c, business: v('org'), need: v('need'), message: v('msg'), website: $('f-website').value})});
+    sent = (await r.json()).ok === true;
+  } catch { }
+  clearTimeout(timer); $('send').disabled = false; $('send').textContent = 'Submit enquiry';
+  if (sent) { $('okt').textContent = 'Thank you, ' + v('name'); $('form').hidden = true; $('ok').hidden = false; $('ok').focus(); ticket = ''; return; }
+  const t = `Name: ${v('name')}\nPhone or email: ${c}\n${v('org') ? `Business: ${v('org')}\n` : ''}Interested in: ${v('need')}${v('msg') ? `\n\n${v('msg')}` : ''}`;
+  $('wa').href = wa('Hello CureBolt, here is my enquiry.\n\n' + t); $('mail').href = `mailto:${EMAIL}?subject=${encodeURIComponent('Enquiry: ' + v('need'))}&body=${encodeURIComponent(t)}`;
+  $('failt').textContent = ENQUIRY ? 'Your enquiry could not be sent. Check your internet connection and press Submit again, or send it yourself:' : 'Send your enquiry to us in one of these ways:';
+  $('fail').hidden = false; $('fail').scrollIntoView({block: 'nearest'});
 };
-$('edit').onclick = () => { $('ok').hidden = true; $('form').hidden = false; $('f-name').focus(); };
-$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('msg').textContent); $('copied').textContent = 'Copied. Send it to ' + EMAIL + '.'; } catch { $('copied').textContent = 'Copying was blocked. Select the text above and copy it.'; } };
+$('form').addEventListener('input', () => ticket = '');
+$('again').onclick = () => { $('form').reset(); $('ok').hidden = true; $('form').hidden = false; $('f-name').focus(); };
 
 /* ---- start ---- */
 if (document.getElementById('console')) { items(); bill(); months(S.exp); suppliers(); pane(S.pane); }

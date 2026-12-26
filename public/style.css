@@ -197,3 +197,9 @@ form input,form select,form textarea{width:100%;min-height:52px;padding:11px 14p
 #main:focus{outline:0}
 .name a{color:inherit;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
 .lost{min-height:46vh}.lost .lead{margin-top:22px}
+/* ---- enquiry ---- */
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn:disabled{opacity:.65;cursor:progress}
+form [aria-invalid=true]{border-color:var(--red)}
+.fail p{color:var(--red);font-weight:500;margin-bottom:14px}.fail .acts{margin-top:0}
+.sent{padding:26px 0;text-align:center}.sent:focus{outline:0}.sent[hidden]{display:none}.sent svg{width:76px;height:76px;display:block;margin:0 auto 22px}.sent h2{overflow-wrap:anywhere}.sent .lead{margin:14px auto 28px}
