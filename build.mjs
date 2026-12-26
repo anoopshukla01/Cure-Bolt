@@ -9,15 +9,15 @@ const STORE = ['Medical store software', '/medical-store-software/'];
 
 /* title: about 60 letters or fewer. text: about 155 letters or fewer, shown under the title in search results. */
 const PAGES = [
-  {path: '/', src: 'home', title: 'CureBolt | Medical store and hospital management software', text: 'CureBolt makes billing and stock software for medical stores in Mini, Retail and Wholesale editions, and hospital management software, for India.'},
+  {path: '/', src: 'home', title: 'CureBolt | Medical store and hospital management software', text: 'CureBolt makes billing and stock software for medical stores, and hospital management software. Based in Gorakhpur and Lucknow, Uttar Pradesh.'},
   {path: STORE[1], src: 'medical-stores', name: STORE[0], title: 'Medical store software: Mini, Retail, Wholesale | CureBolt', text: 'Medical store billing software with GST, batch and expiry tracking and a Schedule H1 register. Compare the Mini, Retail and Wholesale editions side by side.'},
   {path: '/medical-store-software/mini/', src: 'edition', edition: 'mini', name: 'CureBolt Mini', up: STORE, title: 'Billing software for a small medical store | CureBolt Mini', text: 'For a medical store with one counter: quick billing, batch and expiry dates, Schedule H1 register, supplier bills, day closing and a GST summary.'},
   {path: '/medical-store-software/retail/', src: 'edition', edition: 'retail', name: 'CureBolt Retail', up: STORE, title: 'Retail pharmacy software for stores and chains | CureBolt', text: 'Pharmacy software for several counters and branches: staff logins, one shared stock, reorder lists, customer credit, expiry returns and GST return data.'},
   {path: '/medical-store-software/wholesale/', src: 'edition', edition: 'wholesale', name: 'CureBolt Wholesale', up: STORE, title: 'Pharma wholesale and distributor software | CureBolt', text: 'For medicine distributors and stockists: party rates, 10+1 schemes, drug licence checks, field orders, dispatch, collections and batch recall.'},
   {path: '/hospital-management-software/', src: 'hospitals', name: 'Hospital management software', title: 'Hospital management software (HMS) | CureBolt', text: 'Hospital management software for nursing homes and hospitals: OPD, beds, nursing, lab, pharmacy, billing, TPA claims and discharge on one patient record.'},
   {path: '/services/', src: 'services', name: 'Website and app development', title: 'Website and app development and management | CureBolt', text: 'We design, build and manage websites and Android and iPhone apps for pharmacies, hospitals and other businesses, from the first plan to regular updates.'},
-  {path: '/company/', src: 'company', name: 'Company', title: 'About CureBolt | Medical store and hospital software', text: 'CureBolt makes software for medical stores and hospitals, and websites and apps for other businesses. See how we work and what you can hold us to.'},
-  {path: '/contact/', src: 'contact', name: 'Contact', title: 'Contact CureBolt | Book a demo or ask for a quotation', text: 'Book a demo or ask for a quotation for medical store software, hospital software, a website or an app. Call or WhatsApp +91 88400 46842.'},
+  {path: '/company/', src: 'company', name: 'Company', title: 'About CureBolt | Software company, Gorakhpur and Lucknow', text: 'CureBolt, based in Gorakhpur and Lucknow, makes software for medical stores and hospitals, and websites and apps. See what you can hold us to.'},
+  {path: '/contact/', src: 'contact', name: 'Contact', title: 'Contact CureBolt | Book a demo or ask for a quotation', text: 'Book a demo of medical store or hospital software, or ask about a website or app. Gorakhpur and Lucknow. Call or WhatsApp +91 88400 46842.'},
   {path: '/404.html', src: 'not-found', title: 'Page not found | CureBolt', text: 'This page is not here.', hide: true}
 ];
 
@@ -25,6 +25,7 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, 
 const js = read('public/site.js', 'utf8'), shell = read('src/body.html', 'utf8');
 const EMAIL = js.match(/EMAIL = '(.+?)'/)[1], PHONE = js.match(/PHONE = '(.+?)'/)[1];
 const org = {'@type': 'Organization', '@id': SITE + '/#company', name: 'CureBolt', alternateName: 'Cure Bolt', url: SITE + '/', logo: SITE + '/logo-square.png', image: SITE + '/share.png', slogan: 'Manage, Sell, Grow', email: EMAIL, telephone: PHONE.replace(/ /g, ''), description: PAGES[0].text,
+  address: ['Gorakhpur', 'Lucknow'].map(c => ({'@type': 'PostalAddress', addressLocality: c, addressRegion: 'Uttar Pradesh', addressCountry: 'IN'})),
   contactPoint: {'@type': 'ContactPoint', contactType: 'sales', email: EMAIL, telephone: PHONE.replace(/ /g, ''), areaServed: 'IN'}};
 
 function facts(p) { // the same facts as the page, in the form search engines read. No ratings or prices: CureBolt has not published any.
