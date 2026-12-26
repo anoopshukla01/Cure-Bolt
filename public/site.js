@@ -242,7 +242,7 @@ function site(k) {
 }
 $('tabs').onclick = e => { const k = e.target.dataset.t; if (k) { site(k); refocus(`[data-t="${k}"]`); } };
 
-/* ---- enquiry: one press sends it to CureBolt's email and Google Sheet; the visitor can add WhatsApp with a second press ---- */
+/* ---- enquiry: one press sends it to CureBolt's email and Google Sheet ---- */
 let ticket = '';
 const newTicket = () => ticket = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 $('form').onsubmit = async e => {
@@ -252,14 +252,14 @@ $('form').onsubmit = async e => {
   ['name', 'phone'].forEach(i => $('f-' + i).setAttribute('aria-invalid', !!$('e-' + i).textContent));
   if (!v('name') || !reach) { $(v('name') ? 'f-phone' : 'f-name').focus(); return; }
   const t = `Name: ${v('name')}\nPhone or email: ${c}\n${v('org') ? `Business: ${v('org')}\n` : ''}Interested in: ${v('need')}${v('msg') ? `\n\n${v('msg')}` : ''}`;
-  $('wa').href = $('okwa').href = wa('Hello CureBolt, here is my enquiry.\n\n' + t);
+  $('wa').href = wa('Hello CureBolt, here is my enquiry.\n\n' + t);
   $('fail').hidden = true; $('send').disabled = true; $('send').textContent = 'Sending…';
   let sent = false; const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 30000);
   if (ENQUIRY) try { // plain text, because the script cannot answer the extra check that browsers make for JSON
     const r = await fetch(ENQUIRY, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, signal: stop.signal, body: JSON.stringify({id: ticket || newTicket(), name: v('name'), contact: c, business: v('org'), need: v('need'), message: v('msg'), website: $('f-website').value})});
     sent = (await r.json()).ok === true;
   } catch { }
-  clearTimeout(timer); $('send').disabled = false; $('send').textContent = 'Submit enquiry';
+  clearTimeout(timer); $('send').disabled = false; $('send').textContent = 'Submit';
   if (sent) { $('okt').textContent = 'Thank you, ' + v('name'); $('form').hidden = true; $('ok').hidden = false; $('ok').focus(); ticket = ''; return; }
   $('mail').href = `mailto:${EMAIL}?subject=${encodeURIComponent('Enquiry: ' + v('need'))}&body=${encodeURIComponent(t)}`;
   $('failt').textContent = ENQUIRY ? 'Your enquiry could not be sent. Check your internet connection and press Submit again, or send it yourself:' : 'Send your enquiry to us in one of these ways:';

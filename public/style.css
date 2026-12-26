@@ -202,4 +202,4 @@ form input,form select,form textarea{width:100%;min-height:52px;padding:11px 14p
 .btn:disabled{opacity:.65;cursor:progress}
 form [aria-invalid=true]{border-color:var(--red)}
 .fail p{color:var(--red);font-weight:500;margin-bottom:14px}.fail .acts{margin-top:0}
-.sent{padding:26px 0;text-align:center}.sent:focus{outline:0}.sent[hidden]{display:none}.sent svg{width:76px;height:76px;display:block;margin:0 auto 22px}.sent h2{overflow-wrap:anywhere}.sent .lead{margin:14px auto 28px}.sent .acts{justify-content:center;margin-top:0}
+.sent{padding:26px 0;text-align:center}.sent:focus{outline:0}.sent[hidden]{display:none}.sent svg{width:76px;height:76px;display:block;margin:0 auto 22px}.sent h2{overflow-wrap:anywhere}.sent .lead{margin:14px auto 28px}
